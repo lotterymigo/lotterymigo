@@ -47,5 +47,9 @@ assert(mega.includes('"isBasedOn":"https://data.ny.gov/d/5xaw-6ayf"'), 'Mega Mil
 assert(whiteTables[0] !== tableBodies(other, 'Other white balls drawn most often')[0], 'two white-ball pages do not share the same companion table');
 assert(retired.includes('not in the current'), 'the retired Mega Ball page still says it is historical');
 assert(special.includes('leaves the odds unchanged'), 'special-ball pages keep the gap disclaimer');
+assert(white.includes('name="robots" content="noindex"'), 'white-ball lookup pages are noindex');
+assert(special.includes('name="robots" content="noindex"'), 'Powerball lookup pages are noindex');
+assert(mega.includes('name="robots" content="noindex"'), 'Mega Ball lookup pages are noindex');
+assert(retired.includes('name="robots" content="noindex"'), 'the retired Mega Ball page is noindex');
 
 console.log(results.join('\n'));

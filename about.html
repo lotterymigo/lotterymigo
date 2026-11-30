@@ -106,7 +106,7 @@
 <p>The job runs daily at 10:00 UTC. That hour follows the previous night’s drawing in US Eastern time: Powerball is drawn Monday, Wednesday, and Saturday at 10:59 p.m. Eastern, and Mega Millions is drawn Tuesday and Friday at 11:00 p.m. Eastern. A drawing can still be missing until New York Open Data publishes the row. This is not an official results wire. For a ticket, use the selling lottery’s site.</p>
 
 <h2 id="how-a-number-page-is-calculated">How a number page is calculated</h2>
-<p>The generator is <code>scripts/build-content.mjs</code>. It reads the archive and writes static HTML, so each number has a real page in the sitemap rather than a view that only appears after a script runs in the browser.</p>
+<p>The generator is <code>scripts/build-content.mjs</code>. It reads the archive and writes static HTML, so each number has a real page rather than a view that only appears after a script runs in the browser. Those lookup pages repeat one template, with that ball’s own counts filled in. They stay available from the hubs for anyone who wants the draw dates. They are left out of the sitemap and marked noindex, because a search engine should meet the comparison on the hub and the explanation in the <a href="/learn/how-to-read-the-statistics.html">reading guide</a>, not two hundred copies of the same essay.</p>
 <p>Counts are split by matrix, because the file mixes games:</p>
 <ul>
   <li>Powerball’s current matrix is every drawing on or after October 7, 2015. In this file that is the first drawing with a white ball above 59, and from then on the Powerball stays in 1 through 26. White balls and the Powerball are both rated on that set. The published game is 5 from 69 and 1 from 26.</li>
@@ -142,6 +142,8 @@
         <a href="/faq.html">FAQ</a>
         <a href="/about.html">About</a>
         <a href="/about.html#methodology">Methodology</a>
+        <a href="/learn/how-to-read-the-statistics.html">How to read the stats</a>
+        <a href="/learn/responsible-play.html">Responsible play</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/contact.html">Contact</a>

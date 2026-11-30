@@ -46,7 +46,13 @@ for (const rows of [pbWhite, pbSpecial, mmWhite, mmSpecial]) {
 assert(true, 'overdue tables are sorted by current gap');
 assert(!sitemap.includes('/overdue'), 'no separate overdue URLs were added');
 assert(sitemap.includes('https://www.lotterymigo.com/app.html'), 'app landing page is in the sitemap');
-assert((sitemap.match(/<loc>/g) || []).length === 214, 'sitemap has the previous URLs plus /app.html');
+assert(sitemap.includes('/learn/how-to-read-the-statistics.html'), 'the reading guide is in the sitemap');
+assert(sitemap.includes('/learn/responsible-play.html'), 'the responsible-play guide is in the sitemap');
+assert(!sitemap.includes('/powerball/number/'), 'templated Powerball white-ball pages stay out of the sitemap');
+assert(!sitemap.includes('/powerball/powerball/'), 'templated Powerball red-ball pages stay out of the sitemap');
+assert(!sitemap.includes('/megamillions/number/'), 'templated Mega Millions white-ball pages stay out of the sitemap');
+assert(!sitemap.includes('/megamillions/megaball/'), 'templated Mega Ball pages stay out of the sitemap');
+assert((sitemap.match(/<loc>/g) || []).length === 26, 'sitemap lists the hubs, guides, and trust pages, not each ball');
 
 const appPage = await readFile(path.join(root, 'app.html'), 'utf8');
 assert((appPage.match(/<h1[\s>]/g) || []).length === 1, 'app landing page has one h1');

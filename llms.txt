@@ -10,6 +10,8 @@ LotteryMigo publishes Powerball and Mega Millions statistics from the NY Open Da
 - Powerball results: https://www.lotterymigo.com/powerball/results.html
 - Mega Millions results: https://www.lotterymigo.com/megamillions/results.html
 - Guides: https://www.lotterymigo.com/learn/index.html
+- How to read the statistics: https://www.lotterymigo.com/learn/how-to-read-the-statistics.html
+- Responsible play: https://www.lotterymigo.com/learn/responsible-play.html
 - Hot, cold, and overdue numbers: https://www.lotterymigo.com/learn/hot-cold-overdue.html
 - FAQ: https://www.lotterymigo.com/faq.html
 - About the counts: https://www.lotterymigo.com/about.html

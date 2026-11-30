@@ -107,7 +107,7 @@
           <button type="button" class="seg-btn" data-window="last100">Last 100</button>
         </div>
         <p id="hero-badge" class="window-note">Powerball uses 5 numbers from 1 to 69, plus 1 Powerball number from 1 to 26.</p>
-        <p id="window-note" class="window-note">Loading the draw archive…</p>
+        <p id="window-note" class="window-note">The counts below are already in this page, from the current Powerball matrix. Past draws do not predict the next one.</p>
         <div class="lp-cta-row">
           <a class="btn btn-primary" href="#section-heatmap">See the heatmap</a>
           <a class="btn btn-quiet" href="#section-about">How the counts work</a>
@@ -157,7 +157,7 @@
           <article class="lp-feature">
             <span class="lp-icon lp-icon-mm" aria-hidden="true">2</span>
             <h3>A page for every current number</h3>
-            <p>Powerball white balls 1–69 and Powerball 1–26, and Mega Millions white balls 1–70 and Mega Ball 1–24, each have a frequency and gap page. Those pages use the same current-matrix window as this dashboard. Start with <a href="powerball/numbers.html">Powerball numbers</a> or <a href="megamillions/numbers.html">Mega Millions numbers</a>.</p>
+            <p>Powerball white balls 1–69 and Powerball 1–26, and Mega Millions white balls 1–70 and Mega Ball 1–24, each have a frequency and gap lookup. Those pages use the same current-matrix window as this dashboard. Start with the full tables on <a href="powerball/numbers.html">Powerball numbers</a> or <a href="megamillions/numbers.html">Mega Millions numbers</a>. One ball’s page is a lookup, not a tip.</p>
           </article>
           <article class="lp-feature">
             <span class="lp-icon lp-icon-ink" aria-hidden="true">3</span>
@@ -169,9 +169,23 @@
       </div>
     </section>
 
+    <section class="lp-band lp-paper" id="section-reading" aria-labelledby="reading-title">
+      <div class="lp-inner lp-prose">
+        <p class="kicker">How to read this page</p>
+        <h2 id="reading-title">The numbers here are a record, not a forecast</h2>
+        <p>LotteryMigo publishes Powerball and Mega Millions drawings that have already happened, plus guides to the rules. It does not sell tickets, take wagers, or pay prizes. A frequent number is not more likely next. An overdue number is not due. Nothing on this page guarantees a win.</p>
+        <p>Powerball, since the October 7, 2015 drawing, is 5 white balls from 1 through 69 and 1 red ball from 1 through 26. The white balls can be chosen in 69 × 68 × 67 × 66 × 65 ÷ 120 = 11,238,513 ways. Times 26 red balls, that is 292,201,338 tickets, which is the jackpot figure on the Powerball prize chart: 1 in 292,201,338. Each white ball’s chance of being among the five drawn is 5 in 69. The red ball is 1 in 26.</p>
+        <p>Mega Millions, since the April 8, 2025 drawing, is 5 white balls from 1 through 70 and 1 Mega Ball from 1 through 24. Five from 70 can be chosen in 12,103,014 ways. Times 24 Mega Balls, that is 290,472,336, the current jackpot figure. A white ball’s chance is 5 in 70. The Mega Ball is 1 in 24. Mega Ball 25 left the game with the older field. It is not waiting.</p>
+        <p>The color grid further down is a heatmap of white-ball counts. Each square is one number, and the count is how many drawings in the current matrix included it. Brighter squares were drawn more often in the past. The colors compare the squares with each other. They are not a hot list from the lottery. The “even split” on the number pages is the count each ball would have if those drawings had been shared evenly: drawings times 5, divided by 69 or by 70. A ball above that line is not due to cool off.</p>
+        <p>The gap is drawings since the ball last appeared, not calendar days. A gap of zero means the ball was in the latest drawing. Sorting by the longest gap does not change the chance of the next drawing, because every legal ball in the field still shares that chance. The ten newest Powerball rows under the heatmap are already in this file, with a link on every ball. A script can switch the same panels to Mega Millions after the draw file loads. If the script does not run, the Powerball counts stay readable.</p>
+        <p>The number generator and the drums do not consult the jackpot odds in your favor. A generated line is one legal combination. It has the same chance as any other. The drums are decorative, and the motion stops when you turn it off or when the browser asks for reduced motion. The counts do not depend on the animation.</p>
+        <p>The longer version is <a href="learn/how-to-read-the-statistics.html">how to read the statistics</a>. The formulas and the New York Open Data sources are in <a href="about.html#methodology">methodology</a>. What this site will not do, and the helplines, are on <a href="learn/responsible-play.html">responsible play</a>.</p>
+      </div>
+    </section>
+
     <section id="section-stats" class="sheet">
       <p id="live" class="sr" aria-live="polite"></p>
-      <div id="stage"><p class="loading" id="loading">Loading drawings from the public archive.</p></div>
+      <div id="stage"><p class="loading" id="loading">The interactive window loads from the draw file. The key facts, the heatmap, and the newest Powerball rows on this page are already written into the HTML.</p></div>
       <section id="key-facts" class="key-facts card stack"><h2>Powerball key facts</h2>
     <ul>
       <li>Most common white ball: <a href="/powerball/number/21.html">White ball 21</a>, drawn 128 times in the current matrix.</li>
@@ -447,6 +461,7 @@
         <div class="panel stack">
           <span class="muted">More information</span>
           <a href="https://www.ncpgambling.org/">ncpgambling.org</a>
+          <a href="learn/responsible-play.html">What this site will not do</a>
         </div>
       </div>
     </section>
@@ -499,6 +514,8 @@
           <a href="faq.html">FAQ</a>
           <a href="about.html">About</a>
           <a href="about.html#methodology">Methodology</a>
+          <a href="learn/how-to-read-the-statistics.html">How to read the stats</a>
+          <a href="learn/responsible-play.html">Responsible play</a>
           <a href="app.html">App</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms</a>

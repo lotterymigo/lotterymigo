@@ -99,6 +99,7 @@ const GUIDES = [
     blurb: 'A combination count for both games, the difference between any-prize odds and jackpot odds, and the limits of a jackpot expected-value shortcut.',
     file: 'understanding-the-odds.html',
     related: [
+      ['/learn/how-to-read-the-statistics.html', 'How to read the statistics'],
       ['/learn/lottery-odds-vs-everyday-events.html', 'Lottery odds compared with everyday events'],
       ['/learn/powerball-vs-mega-millions.html', 'Powerball vs Mega Millions'],
       ['/learn/hot-cold-overdue.html', 'Hot, cold, and overdue numbers'],
@@ -134,6 +135,7 @@ const GUIDES = [
     file: 'hot-cold-overdue.html',
     live: true,
     related: [
+      ['/learn/how-to-read-the-statistics.html', 'How to read the statistics'],
       ['/learn/understanding-the-odds.html', 'Understanding the odds'],
       ['/powerball/numbers.html', 'Powerball number statistics'],
       ['/about.html', 'How the statistics are calculated']
@@ -204,8 +206,50 @@ const GUIDES = [
     blurb: 'How a real claim works, the fee-and-bank-details pattern the FTC describes, and what this site will never ask you to send.',
     file: 'lottery-scams.html',
     related: [
+      ['/learn/responsible-play.html', 'Responsible play'],
       ['/learn/what-to-do-if-you-win-the-lottery.html', 'What to do if you win the lottery'],
       ['/learn/lump-sum-annuity-taxes.html', 'Lump sum, annuity, and taxes'],
+      ['/contact.html', 'Contact LotteryMigo'],
+      ['/faq.html', 'FAQ']
+    ]
+  },
+  {
+    slug: 'how-to-read-the-statistics',
+    title: 'How to Read Powerball and Mega Millions Stats | LotteryMigo',
+    description: 'How to read the heatmap, the frequency and gap columns, and a results row. The jackpot counts are 292,201,338 and 290,472,336. A count is not a forecast.',
+    kicker: 'Guide',
+    h1: 'How to read the statistics',
+    blurb: 'What the heatmap, the frequency and gap columns, and a results row are counting, and the combination arithmetic behind the two jackpot figures.',
+    file: 'how-to-read-the-statistics.html',
+    published: '2026-11-30',
+    related: [
+      ['/learn/understanding-the-odds.html', 'Understanding the odds'],
+      ['/learn/hot-cold-overdue.html', 'Hot, cold, and overdue numbers'],
+      ['/learn/how-powerball-works.html', 'How Powerball works'],
+      ['/learn/how-mega-millions-works.html', 'How Mega Millions works'],
+      ['/learn/responsible-play.html', 'Responsible play'],
+      ['/powerball/numbers.html', 'Powerball number statistics'],
+      ['/megamillions/numbers.html', 'Mega Millions number statistics'],
+      ['/powerball/results.html', 'Recent Powerball results'],
+      ['/megamillions/results.html', 'Recent Mega Millions results'],
+      ['/about.html#methodology', 'Methodology and data sources']
+    ]
+  },
+  {
+    slug: 'responsible-play',
+    title: 'Responsible Play and LotteryMigo Limits | LotteryMigo',
+    description: 'LotteryMigo does not sell tickets or promise a win. What the age rule means, which helplines to call, and why a hot or overdue number is not a plan.',
+    kicker: 'Guide',
+    h1: 'Play only with money you can lose',
+    blurb: 'What this site will not do, why a gap is not a plan, the age line, and the United States helplines for gambling harm.',
+    file: 'responsible-play.html',
+    published: '2026-11-30',
+    related: [
+      ['/learn/how-to-read-the-statistics.html', 'How to read the statistics'],
+      ['/learn/understanding-the-odds.html', 'Understanding the odds'],
+      ['/learn/lottery-scams.html', 'Lottery scams to avoid'],
+      ['/learn/what-to-do-if-you-win-the-lottery.html', 'What to do if you win the lottery'],
+      ['/terms.html', 'Terms of use'],
       ['/contact.html', 'Contact LotteryMigo'],
       ['/faq.html', 'FAQ']
     ]
@@ -756,7 +800,9 @@ function numberPage(game, pool, row, fullCount, firstDate) {
       <li><a href="${game.hub}">All ${esc(game.name)} number statistics</a></li>
       <li><a href="${game.results}">Recent ${esc(game.name)} results</a></li>
       <li><a href="${game.guide}">${esc(game.guideLabel)}</a></li>
+      <li><a href="/learn/how-to-read-the-statistics.html">How to read these statistics</a></li>
       <li><a href="/learn/hot-cold-overdue.html">What a hot or overdue label actually means</a></li>
+      <li><a href="/learn/responsible-play.html">Responsible play</a></li>
     </ul>`;
   return renderPage({
     title,
@@ -766,6 +812,7 @@ function numberPage(game, pool, row, fullCount, firstDate) {
     h1: label,
     bodyHtml: body,
     current: game.nav,
+    noindex: true,
     crumbs: [
       { name: 'Home', path: '/' },
       { name: `${game.name} numbers`, path: game.hub },
@@ -848,6 +895,9 @@ function hubPage(game, whitePool, specialPool, extraPool) {
     ${keyFactsSection(game, whitePool, specialPool, gamesRaw[game.id][0])}
     <p>${esc(game.name)} number pages on LotteryMigo are counts from the NY Open Data archive, split so the current matrix is not averaged together with retired ones. The white-ball table below uses ${comma(whitePool.analysis.drawCount)} drawings from ${prettyDate(whitePool.start)} through ${prettyDate(whitePool.endDate)}. The even-split column is the count each number would have if those drawings had been shared perfectly evenly: ${comma(whitePool.analysis.drawCount)} drawings times 5, divided by ${whitePool.poolSize}.</p>
     <p>The gap column is how many drawings have passed since the number last appeared in that same set. A gap of zero means the number was in the latest drawing. A long gap is a fact about the list. It does not raise the chance that the number is drawn next. White balls are still 5 out of ${whitePool.poolSize} on the next drawing. Read the <a href="/learn/hot-cold-overdue.html">hot, cold, and overdue guide</a> before treating a rank as a tip, and the <a href="${game.guide}">rules guide</a> for the prize chart behind the odds.</p>
+    <h2>How to read this page</h2>
+    <p>Appearances count drawings in this matrix that included the ball. Even split is the count if every ball in the field had shared those drawings equally: the drawing count times 5, divided by ${whitePool.poolSize}, for a white ball. A ball above that line is not due to cool off, and a ball below it is not due to catch up. The next drawing does not consult the table. The gap is how many drawings have passed since the last appearance in the same set. Zero means the ball was in the latest drawing. Sorting by that gap does not rank the balls by their chance, because every legal ball in the field still shares the same chance.</p>
+    <p>Open a row when you want the draw dates for one ball. That lookup page repeats the same explanation with that ball’s own counts. The comparison is the table on this page. <a href="/learn/how-to-read-the-statistics.html">How to read the statistics</a> walks through the same columns next to the jackpot arithmetic. <a href="/learn/responsible-play.html">Responsible play</a> says what this site will not do with the numbers.</p>
     <p>The five longest current white-ball gaps in this set are ${longestSentenceBits.join(', ')}. Every number, sorted the same way, is in the <a href="#overdue">${overdueLink}</a>. Open a row to see the draw dates. A long gap is not a sign that the number is due.</p>
     <h2 id="frequency">${frequencyHeading}</h2>
     ${tableFor(whitePool, `${game.name} white balls, current matrix`)}
@@ -929,8 +979,9 @@ function resultsPage(game, recent, archiveDraws, whitePool, specialPool) {
   }).join('');
   const body = `
     ${keyFactsSection(game, whitePool, specialPool, recent[0])}
-    <p>These are the ${comma(recent.length)} most recent ${esc(game.name)} drawings in the NY Open Data file LotteryMigo copies, from ${prettyDate(recent[recent.length - 1].date)} through ${prettyDate(recent[0].date)}. The full file currently holds ${comma(archiveDraws.length)} drawings, from ${prettyDate(oldest)} through ${prettyDate(newest)}. Every number links to its statistics page.</p>
-    <p>${game.resultsNote}</p>
+    <p>These are the ${comma(recent.length)} most recent ${esc(game.name)} drawings in the NY Open Data file LotteryMigo copies, from ${prettyDate(recent[recent.length - 1].date)} through ${prettyDate(recent[0].date)}. The full file currently holds ${comma(archiveDraws.length)} drawings, from ${prettyDate(oldest)} through ${prettyDate(newest)}. Every number links to its lookup page.</p>
+    <p>Read a row from left to right. The date is the drawing. The five white-ball links are the main field. The next column is the ${esc(game.specialName)}. The multiplier is an add-on stored in the source file, not a hint about the next drawing. ${game.resultsNote}</p>
+    <p>The jackpot chance does not move when a new row is added. For ${esc(game.name)} it is ${game.jackpotOdds} Matching a row to a ticket is something you do with the lottery that sold the ticket. LotteryMigo does not sell tickets, does not cash prizes, and does not treat a number in this table as more likely next time. <a href="/learn/how-to-read-the-statistics.html">How to read the statistics</a> explains the columns, and <a href="/learn/responsible-play.html">responsible play</a> lists the helplines.</p>
     <p>The list is rebuilt when the archive job runs, daily at 10:00 UTC. A drawing can be missing here for a day after it happens. Check a ticket on the lottery that sold it, or on the official ${esc(game.name)} site. LotteryMigo does not validate tickets and does not guarantee a win.</p>
     <div class="table-scroll">
       <table>
@@ -989,7 +1040,8 @@ function learnIndex(liveNote) {
   const items = GUIDES.map((guide) => `<li><h2><a href="/learn/${guide.slug}.html">${esc(guide.h1)}</a></h2><p>${esc(guide.blurb)}</p></li>`).join('');
   const body = `
     <p>These guides explain the current Powerball and Mega Millions games and the limits of a frequency chart. The facts about prices, matrices, prize tiers, and taxes are paraphrased from the official pages linked in each article. LotteryMigo is not those lotteries, and a guide is not a suggestion to buy a ticket.</p>
-    <p>The number statistics are a separate set of pages, generated from the same draw file as the home page chart. Start with <a href="/powerball/numbers.html">Powerball numbers</a> or <a href="/megamillions/numbers.html">Mega Millions numbers</a>, or with the <a href="/powerball/results.html">latest Powerball results</a> and <a href="/megamillions/results.html">latest Mega Millions results</a>. ${liveNote}</p>
+    <p>If you are new to the tables, start with <a href="/learn/how-to-read-the-statistics.html">how to read the statistics</a>. The limits of the site, including the helplines, are in <a href="/learn/responsible-play.html">responsible play</a>.</p>
+    <p>The number statistics are a separate set of pages, generated from the same draw file as the home page chart. Start with <a href="/powerball/numbers.html">Powerball numbers</a> or <a href="/megamillions/numbers.html">Mega Millions numbers</a>, or with the <a href="/powerball/results.html">latest Powerball results</a> and <a href="/megamillions/results.html">latest Mega Millions results</a>. Each ball also has a lookup page linked from those hubs. The hubs are the pages to compare. ${liveNote}</p>
     <ol class="guide-list">${items}</ol>
     <p>Shorter answers are on the <a href="/faq.html">FAQ</a>. The counting method, the NY Open Data sources, and the formulas are in <a href="/about.html#methodology">Methodology and data sources</a>.</p>`;
   return renderPage({
@@ -1047,7 +1099,8 @@ const gameMeta = {
     specialNote: 'Powerball has used 1 through 26 since the October 7, 2015 drawing. Earlier rows in the file use a larger red-ball field, so they are not in this table.',
     resultsNote: 'The multiplier column is the Power Play value stored in the NY Open Data row. Power Play multiplies non-jackpot prizes and is not itself a forecast. A dash means that row did not include a multiplier.',
     chanceWhite: 'Each Powerball white ball has a 5-in-69 chance on the next drawing.',
-    chanceSpecial: 'The Powerball has a 1-in-26 chance on the next drawing.'
+    chanceSpecial: 'The Powerball has a 1-in-26 chance on the next drawing.',
+    jackpotOdds: '1 in 292,201,338. That is 11,238,513 ways to choose 5 white balls from 69, times 26 Powerballs.'
   },
   megamillions: {
     name: 'Mega Millions',
@@ -1063,7 +1116,8 @@ const gameMeta = {
     specialNote: 'This table is only the current 1–24 Mega Ball, in use since April 8, 2025. The sample is shorter than the white-ball table because the field change is recent. Mega Ball 25 is listed under it as a historical ball.',
     resultsNote: 'From April 8, 2025 onward, this NY Open Data file does not include the built-in Mega Millions multiplier. A dash in those rows means the value is absent from the file, not that the ticket multiplier was 1. Older rows may show the retired Megaplier when the dataset recorded it. Prize amounts for each multiplier are in the Mega Millions guide.',
     chanceWhite: 'Each current Mega Millions white ball has a 5-in-70 chance on the next drawing.',
-    chanceSpecial: 'Each current Mega Ball has a 1-in-24 chance on the next drawing.'
+    chanceSpecial: 'Each current Mega Ball has a 1-in-24 chance on the next drawing.',
+    jackpotOdds: '1 in 290,472,336. That is 12,103,014 ways to choose 5 white balls from 70, times 24 Mega Balls.'
   }
 };
 
@@ -1434,7 +1488,8 @@ const excluded = new Set([
   '/games.html',
   '/mini-game.html'
 ]);
-const sitemapUrls = unique.filter(([loc]) => !excluded.has(loc) && !/\/(scratch|bingo|777|games|mini-game)(\/|$)/.test(loc));
+const doorway = /\/(?:number|powerball|megaball)\/\d+\.html$/;
+const sitemapUrls = unique.filter(([loc]) => !excluded.has(loc) && !doorway.test(loc) && !/\/(scratch|bingo|777|games|mini-game)(\/|$)/.test(loc));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(([loc, lastmod]) => `  <url><loc>${SITE}${loc === '/index.html' ? '/' : loc}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(path.join(root, 'sitemap.xml'), sitemap);
 
@@ -1516,3 +1571,7 @@ const shortGuide = report.guides.find((guide) => guide.words < 800);
 if (shortGuide) throw new Error(`${shortGuide.page} is under 800 words (${shortGuide.words}).`);
 if (report.about < 500) throw new Error('About page is thinner than intended.');
 if (report.faq < 700) throw new Error('FAQ is thinner than intended.');
+const indexedDoorways = sitemapUrls.filter(([loc]) => doorway.test(loc));
+if (indexedDoorways.length) throw new Error(`${indexedDoorways.length} templated number pages are still in the sitemap.`);
+const indexableLookup = written.find((page) => doorway.test(`/${page.rel}`) && !page.html.includes('name="robots" content="noindex"'));
+if (indexableLookup) throw new Error(`${indexableLookup.rel} is a templated lookup page and must be noindex.`);

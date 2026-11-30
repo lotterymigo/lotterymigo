@@ -135,6 +135,8 @@ try {
   const before = await page.$eval("tbody tr td", (el) => el.textContent);
   const ball = await page.evaluateHandle(() => document.querySelector(".float-ball"));
   const start = await page.evaluate((el) => el.style.transform, ball);
+  // Focusing the pool button scrolls the hero under the sticky bar. Reset so the click lands on the ball, not the brand link.
+  await page.evaluate(() => window.scrollTo(0, 0));
   await ball.click();
   await ball.click();
   await new Promise((resolve) => setTimeout(resolve, 180));

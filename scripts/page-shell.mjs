@@ -1,7 +1,6 @@
 export const SITE = 'https://www.lotterymigo.com';
 export const OG_IMAGE = `${SITE}/icons/og-image.png`;
-const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap';
-const FONT_FILE = 'https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2';
+const FONT_HREF = '/assets/fonts.css';
 const VERIFY = '<meta name="google-site-verification" content="mT-NZ9gT1zrEcQ4GcRFZ3N1Oo6bRwOL4S5UIhm1CUYk" />';
 const ADSENSE =
   '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4173178569579798" crossorigin="anonymous"></script>';
@@ -142,10 +141,6 @@ export function renderPage({
   <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="${FONT_FILE}" />
-  <link rel="preload" as="style" href="${FONT_HREF}" />
   <link href="${FONT_HREF}" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/design.css" />
   <link rel="stylesheet" href="/assets/a11y.css" />

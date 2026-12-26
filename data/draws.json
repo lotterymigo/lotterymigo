@@ -1,6 +1,6 @@
 {
   "source": "NY Open Data (data.ny.gov)",
-  "fetchedAt": "2026-12-24T16:58:47.413Z",
+  "fetchedAt": "2026-12-26T15:58:56.075Z",
   "games": {
     "POWERBALL": {
       "datasetId": "d6yy-54nr",
@@ -24519,9 +24519,21 @@
       "datasetId": "5xaw-6ayf",
       "name": "Lottery Mega Millions Winning Numbers: Beginning 2002",
       "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
-      "latestDrawDate": "2026-12-22",
-      "drawCount": 2568,
+      "latestDrawDate": "2026-12-25",
+      "drawCount": 2569,
       "draws": [
+        {
+          "date": "2026-12-25",
+          "whites": [
+            3,
+            18,
+            30,
+            42,
+            65
+          ],
+          "special": 6,
+          "multiplier": null
+        },
         {
           "date": "2026-12-22",
           "whites": [

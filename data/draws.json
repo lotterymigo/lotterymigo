@@ -1,14 +1,26 @@
 {
   "source": "NY Open Data (data.ny.gov)",
-  "fetchedAt": "2026-12-26T15:58:56.075Z",
+  "fetchedAt": "2026-12-27T16:45:45.150Z",
   "games": {
     "POWERBALL": {
       "datasetId": "d6yy-54nr",
       "name": "Lottery Powerball Winning Numbers: Beginning 2010",
       "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
-      "latestDrawDate": "2026-12-23",
-      "drawCount": 2042,
+      "latestDrawDate": "2026-12-26",
+      "drawCount": 2043,
       "draws": [
+        {
+          "date": "2026-12-26",
+          "whites": [
+            27,
+            40,
+            52,
+            65,
+            66
+          ],
+          "special": 3,
+          "multiplier": 2
+        },
         {
           "date": "2026-12-23",
           "whites": [

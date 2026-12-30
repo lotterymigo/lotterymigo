@@ -456,9 +456,16 @@ body.lp-page .site-footer .nav a {
     padding: 0.9rem 0.85rem 0.85rem;
     border-radius: 12px;
     border: 0;
-    background-color: #f5f2fa;
+    background-color: #2a1058;
     background-image: none;
     box-shadow: 0 1px 2px rgba(27, 27, 33, 0.12);
+    color: #f3e5f5;
+  }
+  body.home-dash .lp-device .float-head p { color: #f3e5f5; }
+  body.home-dash .lp-device #motion-toggle {
+    background: #ffd54f;
+    color: #311b92;
+    border-color: #c79100;
   }
   body.home-dash .lp-device .float-bounds { height: 168px; }
 }

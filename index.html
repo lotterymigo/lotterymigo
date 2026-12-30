@@ -29,10 +29,10 @@
 
 
   <link rel="stylesheet" href="/assets/fonts.css" />
-  <link rel="stylesheet" href="assets/design.css?v=app46" />
+  <link rel="stylesheet" href="assets/design.css?v=app47" />
   <link rel="stylesheet" href="assets/preview-dashboard.css" />
   <link rel="stylesheet" href="assets/landing.css" />
-  <link rel="stylesheet" href="assets/a11y.css?v=app46" />
+  <link rel="stylesheet" href="assets/a11y.css?v=app47" />
   <script defer src="assets/a11y.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script type="application/ld+json">
@@ -53,11 +53,15 @@
   <!-- Compliance -->
   <div class="compliance">
     <span class="pill">18+ / 21+</span>
-    <span>Stats only. No tickets. Does not guarantee a win.</span>
-    <span>Call <a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <span>No gambling</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
     <details class="compliance-more">
       <summary>More</summary>
+      <p>Stats only. No tickets. Does not guarantee a win.</p>
       <p>FOR ENTERTAINMENT ONLY • DOES NOT GUARANTEE ANY WIN • No real-money gambling. Need help with gambling? Call 1-800-GAMBLER.</p>
+      <div id="legal-alert-banner" class="guarantee-bar">
+        <p class="guarantee-line"><strong>Zero Win Guarantee:</strong> Lottery draws are independent random trials. Past frequencies, statistical heatmaps, or number ideas <u>do not guarantee any win</u>. LotteryMigo is not affiliated with MUSL or Mega Millions. This website uses Google AdSense, which may store cookies to show and measure ads. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <button type="button" class="btn btn-gold" onclick="dismissLegalAlert()">OK, hide this note</button></p>
+      </div>
     </details>
   </div>
 
@@ -85,22 +89,18 @@
     </div>
   </header>
 
-  <div id="legal-alert-banner" class="guarantee-bar">
-    <details>
-      <summary>More: draws do not guarantee a win</summary>
-      <p class="wrap guarantee-line"><strong>Zero Win Guarantee:</strong> Lottery draws are independent random trials. Past frequencies, statistical heatmaps, or number ideas <u>do not guarantee any win</u>. LotteryMigo is not affiliated with MUSL or Mega Millions. This website uses Google AdSense, which may store cookies to show and measure ads. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <button type="button" class="btn btn-gold" onclick="dismissLegalAlert()">OK, hide this note</button></p>
-    </details>
-  </div>
-
   <main id="main" tabindex="-1">
     <div class="store-hero">
-      <p class="store-headline">See how often<br><span>each number came up</span></p>
-      <div class="store-balls" aria-hidden="true">
-        <span class="gloss-ball white">7</span>
-        <span class="gloss-ball">12</span>
-        <span class="gloss-ball white">21</span>
-        <span class="gloss-ball">18</span>
+      <div class="store-hero-balls" aria-hidden="true">
+        <span class="gloss-ball white ball-a">7</span>
+        <span class="gloss-ball ball-b">12</span>
+        <span class="gloss-ball white ball-c">21</span>
+        <span class="gloss-ball ball-d">18</span>
+        <span class="gloss-ball white ball-e">4</span>
+        <span class="gloss-ball ball-f">9</span>
       </div>
+      <div class="store-hero-inner">
+      <p class="store-headline">See how often<br><span>each number came up</span></p>
     <div class="hero">
       <div class="hero-copy">
         <p class="kicker">Current-game archive</p>
@@ -144,6 +144,7 @@
           </figure>
         </div>
       </div>
+    </div>
     </div>
     </div>
 
@@ -258,7 +259,6 @@
       <div class="between">
         <div class="stack">
           <div class="section-banner"><h2>How often each number was drawn</h2><p>See how often each number came up</p></div>
-          <p id="heatmap-blurb">A heatmap is a color grid. Each square is one white-ball number. Brighter squares were drawn more often. The colors describe the past. They do not predict the next draw.</p>
         <label for="heatmap-game">Game</label>
         <select id="heatmap-game" class="field heat-game">
           <option value="POWERBALL">Powerball</option>
@@ -272,13 +272,14 @@
         </div>
         <div id="heatmap-rank" class="rank-list" hidden></div>
         </div>
-        <div class="legend" aria-hidden="true">
-          <span class="legend-item"><span class="swatch heat-high"></span> Drawn more often</span>
-          <span class="legend-item"><span class="swatch heat-mid"></span> In the middle</span>
-          <span class="legend-item"><span class="swatch heat-low"></span> Drawn less often</span>
-        </div>
       </div>
       <div id="heatmap-grid" class="heatmap"><div class="heat-cell heat-low" role="img" aria-label="Number 1 was drawn 100 times"><strong>1</strong><span>100</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 2 was drawn 105 times"><strong>2</strong><span>105</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 3 was drawn 118 times"><strong>3</strong><span>118</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 4 was drawn 103 times"><strong>4</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 5 was drawn 96 times"><strong>5</strong><span>96</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 6 was drawn 112 times"><strong>6</strong><span>112</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 7 was drawn 98 times"><strong>7</strong><span>98</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 8 was drawn 99 times"><strong>8</strong><span>99</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 9 was drawn 98 times"><strong>9</strong><span>98</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 10 was drawn 96 times"><strong>10</strong><span>96</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 11 was drawn 102 times"><strong>11</strong><span>102</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 12 was drawn 108 times"><strong>12</strong><span>108</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 13 was drawn 80 times"><strong>13</strong><span>80</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 14 was drawn 97 times"><strong>14</strong><span>97</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 15 was drawn 100 times"><strong>15</strong><span>100</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 16 was drawn 113 times"><strong>16</strong><span>113</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 17 was drawn 103 times"><strong>17</strong><span>103</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 18 was drawn 108 times"><strong>18</strong><span>108</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 19 was drawn 109 times"><strong>19</strong><span>109</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 20 was drawn 102 times"><strong>20</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 21 was drawn 128 times"><strong>21</strong><span>128</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 22 was drawn 92 times"><strong>22</strong><span>92</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 23 was drawn 121 times"><strong>23</strong><span>121</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 24 was drawn 101 times"><strong>24</strong><span>101</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 25 was drawn 92 times"><strong>25</strong><span>92</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 26 was drawn 84 times"><strong>26</strong><span>84</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 27 was drawn 120 times"><strong>27</strong><span>120</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 28 was drawn 124 times"><strong>28</strong><span>124</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 29 was drawn 97 times"><strong>29</strong><span>97</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 30 was drawn 103 times"><strong>30</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 31 was drawn 103 times"><strong>31</strong><span>103</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 32 was drawn 121 times"><strong>32</strong><span>121</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 33 was drawn 120 times"><strong>33</strong><span>120</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 34 was drawn 88 times"><strong>34</strong><span>88</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 35 was drawn 94 times"><strong>35</strong><span>94</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 36 was drawn 121 times"><strong>36</strong><span>121</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 37 was drawn 114 times"><strong>37</strong><span>114</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 38 was drawn 99 times"><strong>38</strong><span>99</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 39 was drawn 111 times"><strong>39</strong><span>111</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 40 was drawn 108 times"><strong>40</strong><span>108</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 41 was drawn 95 times"><strong>41</strong><span>95</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 42 was drawn 102 times"><strong>42</strong><span>102</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 43 was drawn 102 times"><strong>43</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 44 was drawn 117 times"><strong>44</strong><span>117</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 45 was drawn 105 times"><strong>45</strong><span>105</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 46 was drawn 86 times"><strong>46</strong><span>86</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 47 was drawn 115 times"><strong>47</strong><span>115</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 48 was drawn 95 times"><strong>48</strong><span>95</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 49 was drawn 87 times"><strong>49</strong><span>87</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 50 was drawn 106 times"><strong>50</strong><span>106</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 51 was drawn 97 times"><strong>51</strong><span>97</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 52 was drawn 112 times"><strong>52</strong><span>112</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 53 was drawn 116 times"><strong>53</strong><span>116</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 54 was drawn 103 times"><strong>54</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 55 was drawn 99 times"><strong>55</strong><span>99</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 56 was drawn 105 times"><strong>56</strong><span>105</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 57 was drawn 103 times"><strong>57</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 58 was drawn 103 times"><strong>58</strong><span>103</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 59 was drawn 113 times"><strong>59</strong><span>113</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 60 was drawn 99 times"><strong>60</strong><span>99</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 61 was drawn 127 times"><strong>61</strong><span>127</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 62 was drawn 114 times"><strong>62</strong><span>114</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 63 was drawn 117 times"><strong>63</strong><span>117</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 64 was drawn 127 times"><strong>64</strong><span>127</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 65 was drawn 95 times"><strong>65</strong><span>95</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 66 was drawn 105 times"><strong>66</strong><span>105</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 67 was drawn 106 times"><strong>67</strong><span>106</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 68 was drawn 102 times"><strong>68</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 69 was drawn 119 times"><strong>69</strong><span>119</span></div></div>
+      <p id="heatmap-blurb">A heatmap is a color grid. Each square is one white-ball number. Brighter squares were drawn more often. The colors describe the past. They do not predict the next draw.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><span class="swatch heat-high"></span> Drawn more often</span>
+        <span class="legend-item"><span class="swatch heat-mid"></span> In the middle</span>
+        <span class="legend-item"><span class="swatch heat-low"></span> Drawn less often</span>
+      </div>
       <div class="rule stack">
         <h3>Ten most drawn and ten least drawn</h3>
         <p id="chart-summary">Drawn most often in the current matrix: number 21 (128 times), number 61 (127 times), number 64 (127 times), number 28 (124 times), number 23 (121 times), number 32 (121 times), number 36 (121 times), number 27 (120 times), number 33 (120 times), number 69 (119 times). Drawn least often: number 13 (80 times), number 26 (84 times), number 46 (86 times), number 49 (87 times), number 34 (88 times), number 25 (92 times), number 22 (92 times), number 35 (94 times), number 65 (95 times), number 48 (95 times). These counts describe the past only.</p>
@@ -371,7 +372,6 @@
         <div class="stack">
           <div class="section-banner"><h2>Number ideas</h2><p>Generate 5 sets in one tap</p></div>
           <p>Make five sets of numbers. <strong class="tone-gold">This does not raise your chance of winning.</strong></p>
-          <p class="lm-help">“Seen more often” uses numbers that showed up a lot in the past. “Longest wait” uses numbers that have been missing. Neither one means that number is due.</p>
         </div>
         <div class="row">
           <label for="gen-strategy" class="sr-only">How to pick the numbers</label>
@@ -385,6 +385,7 @@
         </div>
       </div>
       <div id="generated-lines-container" class="stack"></div>
+      <p class="lm-help">“Seen more often” uses numbers that showed up a lot in the past. “Longest wait” uses numbers that have been missing. Neither one means that number is due.</p>
       <div id="favorites-panel" class="stack rule">
         <h3>Saved favorite numbers</h3>
         <p>These stay on this device only. Saving a line does not make it more likely to win.</p>
@@ -1685,6 +1686,7 @@
   <script src="assets/analytics.js"></script>
   <script src="assets/tip.js"></script>
   <script src="assets/ads.js"></script>
+  <script src="assets/consent-sheet.js"></script>
   <script type="module" src="assets/account.js"></script>
   <script type="module" src="assets/native-shell.js"></script>
   <nav class="app-tabs" aria-label="Lottery tools">

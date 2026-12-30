@@ -6,6 +6,11 @@ const ADSENSE =
   '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4173178569579798" crossorigin="anonymous"></script>';
 
 const NAV = [
+  { id: 'home', href: '/', label: 'Home' },
+  { id: 'generate', href: '/#section-generator', label: 'Generate' },
+  { id: 'drum', href: '/#section-hopper', label: 'Drum' },
+  { id: 'heatmap', href: '/#section-heatmap', label: 'Heatmap' },
+  { id: 'history', href: '/#section-history', label: 'History' },
   { id: 'stats', href: '/#section-stats', label: 'Stats' },
   { id: 'powerball', href: '/powerball/results.html', label: 'Powerball results' },
   { id: 'megamillions', href: '/megamillions/results.html', label: 'Mega Millions results' },
@@ -13,6 +18,14 @@ const NAV = [
   { id: 'faq', href: '/faq.html', label: 'FAQ' },
   { id: 'about', href: '/about.html', label: 'About' }
 ];
+
+const APP_TABS = `<nav class="app-tabs" aria-label="Lottery tools">
+    <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</a>
+    <a href="/#section-generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/></svg>Generate</a>
+    <a href="/#section-hopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>Drum</a>
+    <a href="/#section-heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Heatmap</a>
+    <a href="/#section-history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>History</a>
+  </nav>`;
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -120,7 +133,7 @@ export function renderPage({
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="${esc(description)}" />
   ${noindex ? '<meta name="robots" content="noindex" />' : ''}
-  <meta name="theme-color" content="#070908" />
+  <meta name="theme-color" content="#fbf8ff" />
   ${VERIFY}
   <link rel="canonical" href="${esc(canonical)}" />
   <title>${esc(title)}</title>
@@ -208,6 +221,7 @@ export function renderPage({
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/tip.js"></script>
   <script defer src="/assets/ads.js"></script>
+  ${APP_TABS}
 </body>
 </html>
 `;

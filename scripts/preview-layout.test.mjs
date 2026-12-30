@@ -199,12 +199,12 @@ try {
   assert(homeMeta.previewLabel === false, "homepage does not say Design preview");
   assert(homeMeta.canonical === "https://www.lotterymigo.com/", "homepage canonical is https://www.lotterymigo.com/");
   assert(contrast(homeMeta.choiceColor, homeMeta.choiceBg) >= 4.5, "analytics notice text contrast is " + contrast(homeMeta.choiceColor, homeMeta.choiceBg).toFixed(2) + ":1");
-  assert(homeMeta.choiceLink === "rgb(214, 255, 106)", "analytics notice link stays lime");
-  assert(homeMeta.adsBg === "rgb(12, 17, 15)", "ads notice background stays #0c110f");
-  assert(homeMeta.adsLink === "rgb(214, 255, 106)", "ads notice link stays lime");
+  assert(homeMeta.choiceLink === "rgb(63, 81, 181)", "analytics notice link uses the indigo theme");
+  assert(homeMeta.adsBg === "rgb(245, 242, 250)", "ads notice background stays the light surface");
+  assert(homeMeta.adsLink === "rgb(63, 81, 181)", "ads notice link uses the indigo theme");
   assert(contrast(homeMeta.factsColor, homeMeta.factsBg) >= 4.5, "key facts contrast is " + contrast(homeMeta.factsColor, homeMeta.factsBg).toFixed(2) + ":1");
   assert(homeMeta.historySize < 32, "history table numbers stay at " + homeMeta.historySize + "px");
-  assert(contrast(homeMeta.muted, "rgb(7, 9, 8)") >= 4.5, "history text stays light on the dark page");
+  assert(contrast(homeMeta.muted, "rgb(251, 248, 255)") >= 4.5, "history text stays readable on the light page");
   assert(homeMeta.heatmap && homeMeta.csv && homeMeta.account && homeMeta.help, "heatmap, CSV, sign-in, and help links stay on the homepage");
 
   await home.evaluate(() => document.querySelector("#analytics-reject").click());

@@ -1461,6 +1461,7 @@ await refreshHome(gamesRaw.powerball, gamesRaw.megamillions);
 const staticUrls = [
   ['/', [gamesRaw.powerball[0]?.date, gamesRaw.megamillions[0]?.date].filter(Boolean).sort().at(-1) || fetched],
   ['/app.html', '2026-11-19'],
+  ['/checker.html', '2026-12-30'],
   ['/privacy.html', CONTENT_DATE],
   ['/terms.html', CONTENT_DATE],
   ['/contact.html', CONTENT_DATE]

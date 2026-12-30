@@ -188,6 +188,11 @@ body.home-dash .tip-chip:hover { color: #1a1404; text-decoration: none; }
   color: rgba(0, 0, 0, 0.87);
 }
 .hero .lede { max-width: 42rem; color: rgba(0, 0, 0, 0.87); font-size: 1rem; line-height: 1.5; }
+.store-hero .hero h1,
+.store-hero .hero .lede,
+.store-hero .hero .kicker,
+.store-hero .window-note { color: #fff; }
+.store-hero .hero .kicker { color: #ffe082; }
 .hero .controls { display: grid; gap: 10px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 8.75rem); }
 .hero .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero .seg-btn, .sheet .pool-btn, .count-ball {

@@ -485,11 +485,31 @@
     article.insertBefore(nav, article.firstChild);
   }
 
+  function syncAppTabs() {
+    var tabs = document.querySelectorAll(".app-tabs a");
+    if (!tabs.length) return;
+    var hash = location.hash || "";
+    var path = location.pathname.replace(/\/index\.html$/, "/");
+    var onHome = path === "/" || path.endsWith("/");
+    for (var i = 0; i < tabs.length; i++) {
+      var href = tabs[i].getAttribute("href") || "";
+      var tabHash = href.indexOf("#") >= 0 ? href.slice(href.indexOf("#")) : "";
+      var on = false;
+      if (!tabHash) on = onHome && (!hash || hash === "#section-stats" || hash === "#main");
+      else on = onHome && hash === tabHash;
+      tabs[i].classList.toggle("is-on", on);
+      if (on) tabs[i].setAttribute("aria-current", "page");
+      else tabs[i].removeAttribute("aria-current");
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount);
   } else {
     mount();
   }
+  syncAppTabs();
+  window.addEventListener("hashchange", syncAppTabs);
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (motionQuery.addEventListener) {

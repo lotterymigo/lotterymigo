@@ -181,6 +181,7 @@ html.lm-contrast body.page::after { display: none; }
 
 html.lm-contrast body,
 html.lm-contrast .site-header,
+html.lm-contrast .app-tabs,
 html.lm-contrast .site-footer,
 html.lm-contrast .hero,
 html.lm-contrast .card,
@@ -266,9 +267,18 @@ html.lm-contrast .ball-pb {
 }
 
 html.lm-contrast .ball-mm {
-  background: #1d4ed8 !important;
-  color: #ffffff !important;
+  background: #f5b000 !important;
+  color: #000000 !important;
   border: 3px solid #ffffff !important;
+}
+
+html.lm-contrast .app-tabs a {
+  color: #ffffff !important;
+}
+
+html.lm-contrast .app-tabs a[aria-current="page"],
+html.lm-contrast .app-tabs a.is-on {
+  color: #ffd000 !important;
 }
 
 html.lm-contrast .heat-high,
@@ -308,13 +318,23 @@ html.lm-contrast .sheet .table-scroll,
 html.lm-contrast .sheet thead th,
 html.lm-contrast .sheet tbody td,
 html.lm-contrast .sheet .loading,
-html.lm-contrast .sheet .error {
+html.lm-contrast .sheet .error,
+html.lm-contrast #latest-draw-note,
+html.lm-contrast #latest-mega-note,
+html.lm-contrast #section-hopper,
+html.lm-contrast .lm-drums {
   background: #000000 !important;
   background-image: none !important;
   color: #ffffff !important;
   border-color: #ffffff !important;
 }
 
+html.lm-contrast #latest-draw-note,
+html.lm-contrast #latest-mega-note,
+html.lm-contrast #section-hopper,
+html.lm-contrast #section-hopper h2,
+html.lm-contrast #section-hopper p,
+html.lm-contrast #section-hopper span,
 html.lm-contrast .sheet .stat-value,
 html.lm-contrast .sheet .tone-gold,
 html.lm-contrast .sheet .tone-success,

@@ -155,8 +155,8 @@ export function renderPage({
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link href="${FONT_HREF}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/design.css" />
-  <link rel="stylesheet" href="/assets/a11y.css" />
+  <link rel="stylesheet" href="/assets/design.css?v=app45" />
+  <link rel="stylesheet" href="/assets/a11y.css?v=app45" />
   <script defer src="/assets/a11y.js"></script>
   ${ADSENSE}
   ${jsonLdScript(crumbs, jsonLd)}

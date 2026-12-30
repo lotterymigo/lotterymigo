@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -36,17 +38,64 @@ jobs:
       - name: Commit archive when draws changed
         id: commit
         run: |
-          if git diff --quiet -- data/draws.json sitemap.xml about.html faq.html learn powerball megamillions index.html; then
+          set -euo pipefail
+          PATHS=(data/draws.json sitemap.xml about.html faq.html learn powerball megamillions index.html)
+          BRANCH="${GITHUB_REF_NAME}"
+
+          refresh_draws() {
+            node scripts/fetch-draws.mjs
+            node scripts/build-content.mjs
+          }
+
+          commit_if_changed() {
+            if git diff --quiet -- "${PATHS[@]}"; then
+              return 1
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "${PATHS[@]}"
+            git commit -m "Update Powerball and Mega Millions draw archive"
+            return 0
+          }
+
+          # Rebuild from the latest remote tip instead of rebasing generated
+          # pages, so a concurrent merge cannot be overwritten or conflict.
+          sync_to_remote() {
+            git fetch origin "$BRANCH"
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/${BRANCH}")" ]; then
+              echo "Remote ${BRANCH} moved; regenerating on origin/${BRANCH}"
+              git reset --hard "origin/${BRANCH}"
+              refresh_draws
+            fi
+          }
+
+          sync_to_remote
+
+          if ! commit_if_changed; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No draw changes to commit."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/draws.json sitemap.xml about.html faq.html learn powerball megamillions index.html
-          git commit -m "Update Powerball and Mega Millions draw archive"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:${BRANCH}"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected on attempt ${attempt}; fetching latest ${BRANCH} and regenerating"
+            sleep $((attempt * 2))
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/${BRANCH}"
+            refresh_draws
+            if ! commit_if_changed; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "Latest ${BRANCH} already contains the current draws."
+              exit 0
+            fi
+          done
+
+          echo "Unable to push draw archive after retries."
+          exit 1
 
       - name: Ping IndexNow
         if: steps.commit.outputs.changed == 'true'

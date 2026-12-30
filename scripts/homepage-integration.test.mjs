@@ -87,6 +87,8 @@ try {
   assert(await home.evaluate(() => localStorage.getItem("lotterymigo_motion")) === "on", "the Display control turns site motion on");
   await home.click("#lm-motion-toggle");
   assert(await home.evaluate(() => localStorage.getItem("lotterymigo_motion") === "off" && document.getElementById("lm-motion-toggle").getAttribute("aria-pressed") === "false"), "the Display control turns site motion off");
+  await home.keyboard.press("Escape");
+  await home.waitForFunction(() => document.getElementById("lm-display-toggle").getAttribute("aria-expanded") === "false");
 
   const other = await browser.newPage();
   await other.goto(origin + "/about.html", { waitUntil: "domcontentloaded" });

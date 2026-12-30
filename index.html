@@ -29,10 +29,10 @@
 
 
   <link rel="stylesheet" href="/assets/fonts.css" />
-  <link rel="stylesheet" href="assets/design.css?v=app45" />
+  <link rel="stylesheet" href="assets/design.css?v=app48" />
   <link rel="stylesheet" href="assets/preview-dashboard.css" />
   <link rel="stylesheet" href="assets/landing.css" />
-  <link rel="stylesheet" href="assets/a11y.css?v=app45" />
+  <link rel="stylesheet" href="assets/a11y.css?v=app48" />
   <script defer src="assets/a11y.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script type="application/ld+json">
@@ -53,8 +53,16 @@
   <!-- Compliance -->
   <div class="compliance">
     <span class="pill">18+ / 21+</span>
-    <span>FOR ENTERTAINMENT ONLY • DOES NOT GUARANTEE ANY WIN • No real-money gambling.</span>
-    <span>Need help with gambling? Call <a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <span>Entertainment only</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <details class="compliance-more">
+      <summary>More</summary>
+      <p>Stats only. No tickets. Does not guarantee a win.</p>
+      <p>FOR ENTERTAINMENT ONLY • DOES NOT GUARANTEE ANY WIN • No real-money gambling. Need help with gambling? Call 1-800-GAMBLER.</p>
+      <div id="legal-alert-banner" class="guarantee-bar">
+        <p class="guarantee-line"><strong>Zero Win Guarantee:</strong> Lottery draws are independent random trials. Past frequencies, statistical heatmaps, or number ideas <u>do not guarantee any win</u>. LotteryMigo is not affiliated with MUSL or Mega Millions. This website uses Google AdSense, which may store cookies to show and measure ads. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <button type="button" class="btn btn-gold" onclick="dismissLegalAlert()">OK, hide this note</button></p>
+      </div>
+    </details>
   </div>
 
   <header class="site-header">
@@ -81,11 +89,18 @@
     </div>
   </header>
 
-  <div id="legal-alert-banner" class="guarantee-bar">
-    <p class="wrap guarantee-line"><strong>Zero Win Guarantee:</strong> Lottery draws are independent random trials. Past frequencies, statistical heatmaps, or number ideas <u>do not guarantee any win</u>. LotteryMigo is not affiliated with MUSL or Mega Millions. This website uses Google AdSense, which may store cookies to show and measure ads. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <button type="button" class="btn btn-gold" onclick="dismissLegalAlert()">OK, hide this note</button></p>
-  </div>
-
   <main id="main" tabindex="-1">
+    <div class="store-hero">
+      <div class="store-hero-balls" aria-hidden="true">
+        <span class="gloss-ball white ball-a">7</span>
+        <span class="gloss-ball ball-b">12</span>
+        <span class="gloss-ball white ball-c">21</span>
+        <span class="gloss-ball ball-d">18</span>
+        <span class="gloss-ball white ball-e">4</span>
+        <span class="gloss-ball ball-f">9</span>
+      </div>
+      <div class="store-hero-inner">
+      <p class="store-headline">See how often<br><span>each number came up</span></p>
     <div class="hero">
       <div class="hero-copy">
         <p class="kicker">Current-game archive</p>
@@ -129,6 +144,8 @@
           </figure>
         </div>
       </div>
+    </div>
+    </div>
     </div>
 
     <section class="lp-band lp-paper" aria-labelledby="lp-features-title">
@@ -239,18 +256,30 @@
 
     <!-- How often -->
     <section id="section-heatmap" class="card stack">
+      <div class="section-banner"><h2>How often each number was drawn</h2><p>See how often each number came up</p></div>
       <div class="between">
         <div class="stack">
-          <h2>How often each number was drawn</h2>
-          <p id="heatmap-blurb">A heatmap is a color grid. Each square is one white-ball number. Brighter squares were drawn more often. The colors describe the past. They do not predict the next draw.</p>
+        <label for="heatmap-game">Game</label>
+        <select id="heatmap-game" class="field heat-game">
+          <option value="POWERBALL">Powerball</option>
+          <option value="MEGAMILLIONS">Mega Millions</option>
+        </select>
+        <div class="heat-tools" role="group" aria-label="Heatmap view">
+          <button type="button" class="chip is-on" id="heat-often" aria-pressed="true">Seen more often</button>
+          <button type="button" class="chip" id="heat-wait" aria-pressed="false">Longest wait</button>
+          <button type="button" class="chip is-on" id="heat-grid-btn" aria-pressed="true">Heatmap</button>
+          <button type="button" class="chip" id="heat-list-btn" aria-pressed="false">Top / least list</button>
         </div>
-        <div class="legend" aria-hidden="true">
-          <span class="legend-item"><span class="swatch heat-high"></span> Drawn more often</span>
-          <span class="legend-item"><span class="swatch heat-mid"></span> In the middle</span>
-          <span class="legend-item"><span class="swatch heat-low"></span> Drawn less often</span>
+        <div id="heatmap-rank" class="rank-list" hidden></div>
         </div>
       </div>
       <div id="heatmap-grid" class="heatmap"><div class="heat-cell heat-low" role="img" aria-label="Number 1 was drawn 100 times"><strong>1</strong><span>100</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 2 was drawn 105 times"><strong>2</strong><span>105</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 3 was drawn 118 times"><strong>3</strong><span>118</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 4 was drawn 103 times"><strong>4</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 5 was drawn 96 times"><strong>5</strong><span>96</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 6 was drawn 112 times"><strong>6</strong><span>112</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 7 was drawn 98 times"><strong>7</strong><span>98</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 8 was drawn 99 times"><strong>8</strong><span>99</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 9 was drawn 98 times"><strong>9</strong><span>98</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 10 was drawn 96 times"><strong>10</strong><span>96</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 11 was drawn 102 times"><strong>11</strong><span>102</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 12 was drawn 108 times"><strong>12</strong><span>108</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 13 was drawn 80 times"><strong>13</strong><span>80</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 14 was drawn 97 times"><strong>14</strong><span>97</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 15 was drawn 100 times"><strong>15</strong><span>100</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 16 was drawn 113 times"><strong>16</strong><span>113</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 17 was drawn 103 times"><strong>17</strong><span>103</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 18 was drawn 108 times"><strong>18</strong><span>108</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 19 was drawn 109 times"><strong>19</strong><span>109</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 20 was drawn 102 times"><strong>20</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 21 was drawn 128 times"><strong>21</strong><span>128</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 22 was drawn 92 times"><strong>22</strong><span>92</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 23 was drawn 121 times"><strong>23</strong><span>121</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 24 was drawn 101 times"><strong>24</strong><span>101</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 25 was drawn 92 times"><strong>25</strong><span>92</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 26 was drawn 84 times"><strong>26</strong><span>84</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 27 was drawn 120 times"><strong>27</strong><span>120</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 28 was drawn 124 times"><strong>28</strong><span>124</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 29 was drawn 97 times"><strong>29</strong><span>97</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 30 was drawn 103 times"><strong>30</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 31 was drawn 103 times"><strong>31</strong><span>103</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 32 was drawn 121 times"><strong>32</strong><span>121</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 33 was drawn 120 times"><strong>33</strong><span>120</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 34 was drawn 88 times"><strong>34</strong><span>88</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 35 was drawn 94 times"><strong>35</strong><span>94</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 36 was drawn 121 times"><strong>36</strong><span>121</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 37 was drawn 114 times"><strong>37</strong><span>114</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 38 was drawn 99 times"><strong>38</strong><span>99</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 39 was drawn 111 times"><strong>39</strong><span>111</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 40 was drawn 108 times"><strong>40</strong><span>108</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 41 was drawn 95 times"><strong>41</strong><span>95</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 42 was drawn 102 times"><strong>42</strong><span>102</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 43 was drawn 102 times"><strong>43</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 44 was drawn 117 times"><strong>44</strong><span>117</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 45 was drawn 105 times"><strong>45</strong><span>105</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 46 was drawn 86 times"><strong>46</strong><span>86</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 47 was drawn 115 times"><strong>47</strong><span>115</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 48 was drawn 95 times"><strong>48</strong><span>95</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 49 was drawn 87 times"><strong>49</strong><span>87</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 50 was drawn 106 times"><strong>50</strong><span>106</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 51 was drawn 97 times"><strong>51</strong><span>97</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 52 was drawn 112 times"><strong>52</strong><span>112</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 53 was drawn 116 times"><strong>53</strong><span>116</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 54 was drawn 103 times"><strong>54</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 55 was drawn 99 times"><strong>55</strong><span>99</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 56 was drawn 105 times"><strong>56</strong><span>105</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 57 was drawn 103 times"><strong>57</strong><span>103</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 58 was drawn 103 times"><strong>58</strong><span>103</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 59 was drawn 113 times"><strong>59</strong><span>113</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 60 was drawn 99 times"><strong>60</strong><span>99</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 61 was drawn 127 times"><strong>61</strong><span>127</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 62 was drawn 114 times"><strong>62</strong><span>114</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 63 was drawn 117 times"><strong>63</strong><span>117</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 64 was drawn 127 times"><strong>64</strong><span>127</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 65 was drawn 95 times"><strong>65</strong><span>95</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 66 was drawn 105 times"><strong>66</strong><span>105</span></div><div class="heat-cell heat-mid" role="img" aria-label="Number 67 was drawn 106 times"><strong>67</strong><span>106</span></div><div class="heat-cell heat-low" role="img" aria-label="Number 68 was drawn 102 times"><strong>68</strong><span>102</span></div><div class="heat-cell heat-high" role="img" aria-label="Number 69 was drawn 119 times"><strong>69</strong><span>119</span></div></div>
+      <p id="heatmap-blurb">A heatmap is a color grid. Each square is one white-ball number. Brighter squares were drawn more often. The colors describe the past. They do not predict the next draw.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><span class="swatch heat-high"></span> Drawn more often</span>
+        <span class="legend-item"><span class="swatch heat-mid"></span> In the middle</span>
+        <span class="legend-item"><span class="swatch heat-low"></span> Drawn less often</span>
+      </div>
       <div class="rule stack">
         <h3>Ten most drawn and ten least drawn</h3>
         <p id="chart-summary">Drawn most often in the current matrix: number 21 (128 times), number 61 (127 times), number 64 (127 times), number 28 (124 times), number 23 (121 times), number 32 (121 times), number 36 (121 times), number 27 (120 times), number 33 (120 times), number 69 (119 times). Drawn least often: number 13 (80 times), number 26 (84 times), number 46 (86 times), number 49 (87 times), number 34 (88 times), number 25 (92 times), number 22 (92 times), number 35 (94 times), number 65 (95 times), number 48 (95 times). These counts describe the past only.</p>
@@ -266,7 +295,9 @@
     <section id="section-history" class="card stack">
       <div class="between">
         <div class="stack">
-          <h2>Past winning numbers</h2>
+          <div class="section-banner"><h2>Past winning numbers</h2><p>Browse <span id="history-draw-count">2,044</span> Powerball draws</p></div>
+          <p><span class="live-chip" id="history-live-chip">Live data</span></p>
+          <div id="history-cards" class="history-cards" aria-live="polite"></div>
           <p id="history-blurb">Powerball results from NY Open Data (d6yy-54nr), current 5/69 matrix, October 7, 2015 through December 28, 2026.</p>
           <p class="lm-help">The multiplier is Power Play or Megaplier when the official file lists one. A dash means it was not listed. On a phone, swipe the table sideways to see every column.</p>
         </div>
@@ -312,13 +343,35 @@
       </div>
     </section>
 
+    <!-- Ticket checker -->
+    <section id="section-checker" class="card stack tool-panel">
+      <div class="section-banner"><h2>Ticket Checker</h2><p>Type your numbers. Check the latest draw</p></div>
+      <p>Type 5 white balls and the Powerball or Mega Ball. This compares them with the latest loaded draw. It is a stats check only. It does not claim a prize, and it does not sell a ticket.</p>
+      <label for="checker-game">Game</label>
+      <select id="checker-game" class="field">
+        <option value="POWERBALL">Powerball</option>
+        <option value="MEGAMILLIONS">Mega Millions</option>
+      </select>
+      <div class="checker-inputs">
+        <input id="checker-1" inputmode="numeric" maxlength="2" placeholder="B1" aria-label="White ball 1" />
+        <input id="checker-2" inputmode="numeric" maxlength="2" placeholder="B2" aria-label="White ball 2" />
+        <input id="checker-3" inputmode="numeric" maxlength="2" placeholder="B3" aria-label="White ball 3" />
+        <input id="checker-4" inputmode="numeric" maxlength="2" placeholder="B4" aria-label="White ball 4" />
+        <input id="checker-5" inputmode="numeric" maxlength="2" placeholder="B5" aria-label="White ball 5" />
+        <input id="checker-6" inputmode="numeric" maxlength="2" placeholder="P" aria-label="Powerball or Mega Ball" />
+      </div>
+      <div class="checker-actions">
+        <button type="button" class="btn btn-primary" id="checker-run">Check last draw</button>
+      </div>
+      <div id="checker-result" class="panel" hidden></div>
+    </section>
+
     <!-- Number ideas -->
     <section id="section-generator" class="card stack">
+      <div class="section-banner"><h2>Number ideas</h2><p>Generate 5 sets in one tap</p></div>
       <div class="between">
         <div class="stack">
-          <h2>Number ideas</h2>
           <p>Make five sets of numbers. <strong class="tone-gold">This does not raise your chance of winning.</strong></p>
-          <p class="lm-help">“Seen more often” uses numbers that showed up a lot in the past. “Longest wait” uses numbers that have been missing. Neither one means that number is due.</p>
         </div>
         <div class="row">
           <label for="gen-strategy" class="sr-only">How to pick the numbers</label>
@@ -328,10 +381,11 @@
             <option value="cold">Longest wait (Longest Gap Bias)</option>
             <option value="random">Random quick pick</option>
           </select>
-          <button type="button" id="btn-generate" class="btn btn-primary">Generate</button>
+          <button type="button" id="btn-generate" class="btn btn-primary">Generate 5 sets</button>
         </div>
       </div>
       <div id="generated-lines-container" class="stack"></div>
+      <p class="lm-help">“Seen more often” uses numbers that showed up a lot in the past. “Longest wait” uses numbers that have been missing. Neither one means that number is due.</p>
       <div id="favorites-panel" class="stack rule">
         <h3>Saved favorite numbers</h3>
         <p>These stay on this device only. Saving a line does not make it more likely to win.</p>
@@ -368,7 +422,7 @@
       <div class="split">
         <div class="stack">
           <p class="badge">Practice draw. Not a real lottery machine.</p>
-          <h2>Draw the balls</h2>
+          <div class="section-banner"><h2>Draw the balls</h2><p>Watch a simulated lottery draw</p></div>
           <p>Balls sit in a round drum. Press <strong>Start Draw</strong> to tumble them and pull one ball every 5 seconds, or press <strong>Next Ball</strong> to pull one at a time. The picture is only for show. The numbers you drew are listed above the buttons.</p>
           <div class="inset stack">
             <div class="between">
@@ -820,6 +874,10 @@
           : 'Mega Millions uses 5 numbers from 1 to 70, plus 1 Mega Ball from 1 to 24.';
       }
       document.getElementById('history-special-header').innerText = isPB ? 'Powerball' : 'Mega Ball';
+      const heatGame = document.getElementById('heatmap-game');
+      if (heatGame) heatGame.value = game;
+      const checkerSpecial = document.getElementById('checker-6');
+      if (checkerSpecial) checkerSpecial.placeholder = isPB ? 'P' : 'M';
 
       applyCurrentDraws();
       resetHopper();
@@ -1131,7 +1189,7 @@
             <div class="line-meta">
               <div><span class="muted">Odd and even:</span> <strong>${oddsCount} odd, ${5 - oddsCount} even</strong></div>
               <div><span class="muted">Sum:</span> <strong>${sum}</strong></div>
-              <button type="button" class="btn btn-quiet" data-save-favorite data-whites="${line.whites.join(',')}" data-special="${line.special}">Save these numbers</button>
+              <button type="button" class="heart-save" data-save-favorite data-whites="${line.whites.join(',')}" data-special="${line.special}" aria-label="Save these numbers">♡</button>
             </div>
             <div class="pick-box stack">
               <label for="pick-date-${i}">Draw date you intend to play</label>
@@ -1217,6 +1275,13 @@
     }
 
     // --- 4. HEATMAP & CHART ---
+    let heatMode = 'often';
+    let heatView = 'grid';
+
+    function heatValue(n) {
+      return heatMode === 'wait' ? (overdueStreaks[n] || 0) : (whiteFrequencies[n] || 0);
+    }
+
     function renderHeatmap() {
       try {
         const grid = document.getElementById('heatmap-grid');
@@ -1224,27 +1289,112 @@
         grid.innerHTML = '';
 
         const values = [];
-        for (let n = 1; n <= CONFIG[currentGame].maxWhite; n++) values.push(whiteFrequencies[n] || 0);
+        for (let n = 1; n <= CONFIG[currentGame].maxWhite; n++) values.push(heatValue(n));
         const ranked = values.slice().sort((a, b) => a - b);
         const midCut = ranked[Math.floor(ranked.length * 0.45)] || 0;
         const highCut = ranked[Math.floor(ranked.length * 0.8)] || 0;
 
         for (let i = 1; i <= CONFIG[currentGame].maxWhite; i++) {
-          const freq = whiteFrequencies[i] || 0;
+          const freq = heatValue(i);
           let color = 'heat-cell heat-low';
           if (freq > highCut) color = 'heat-cell heat-high';
           else if (freq > midCut) color = 'heat-cell heat-mid';
+          const unit = heatMode === 'wait' ? ' drawings since last seen' : ' times';
 
           grid.innerHTML += `
-            <div class="${color}" role="img" aria-label="Number ${i} was drawn ${freq} times">
+            <div class="${color}" role="img" aria-label="Number ${i} ${heatMode === 'wait' ? 'gap' : 'was drawn'} ${freq}${unit}">
               <strong>${i}</strong>
               <span>${freq}</span>
             </div>
           `;
         }
+
+        const rank = document.getElementById('heatmap-rank');
+        if (rank) {
+          const order = Array.from({ length: CONFIG[currentGame].maxWhite }, (_, i) => i + 1)
+            .sort((a, b) => heatValue(b) - heatValue(a));
+          const hot = order.slice(0, 5);
+          const cold = order.slice(-5).reverse();
+          const row = (n, kind) => `<div class="rank-row"><span class="ball ${kind}">${n}</span><span>${heatValue(n)} ${heatMode === 'wait' ? 'drawings waiting' : 'times'}</span></div>`;
+          rank.innerHTML = '<h3>Most frequent (hot)</h3>' + hot.map((n) => row(n, 'hot')).join('') +
+            '<h3>Longest wait (least drawn)</h3>' + cold.map((n) => row(n, 'cold')).join('');
+          rank.hidden = heatView !== 'list';
+          grid.hidden = heatView === 'list';
+        }
       } catch (err) {
         console.error("Heatmap error:", err);
       }
+    }
+
+    function bindHeatTools() {
+      const setMode = (mode) => {
+        heatMode = mode;
+        const often = document.getElementById('heat-often');
+        const wait = document.getElementById('heat-wait');
+        if (often) { often.classList.toggle('is-on', mode === 'often'); often.setAttribute('aria-pressed', mode === 'often' ? 'true' : 'false'); }
+        if (wait) { wait.classList.toggle('is-on', mode === 'wait'); wait.setAttribute('aria-pressed', mode === 'wait' ? 'true' : 'false'); }
+        renderHeatmap();
+      };
+      const setView = (view) => {
+        heatView = view;
+        const gridBtn = document.getElementById('heat-grid-btn');
+        const listBtn = document.getElementById('heat-list-btn');
+        if (gridBtn) { gridBtn.classList.toggle('is-on', view === 'grid'); gridBtn.setAttribute('aria-pressed', view === 'grid' ? 'true' : 'false'); }
+        if (listBtn) { listBtn.classList.toggle('is-on', view === 'list'); listBtn.setAttribute('aria-pressed', view === 'list' ? 'true' : 'false'); }
+        renderHeatmap();
+      };
+      document.getElementById('heat-often')?.addEventListener('click', () => setMode('often'));
+      document.getElementById('heat-wait')?.addEventListener('click', () => setMode('wait'));
+      document.getElementById('heat-grid-btn')?.addEventListener('click', () => setView('grid'));
+      document.getElementById('heat-list-btn')?.addEventListener('click', () => setView('list'));
+      document.getElementById('heatmap-game')?.addEventListener('change', (event) => {
+        switchGame(event.target.value);
+      });
+    }
+
+    async function runChecker() {
+      const game = document.getElementById('checker-game')?.value || 'POWERBALL';
+      const nums = [1, 2, 3, 4, 5, 6].map((i) => parseInt(document.getElementById('checker-' + i)?.value || '', 10));
+      const out = document.getElementById('checker-result');
+      if (!out) return;
+      out.hidden = false;
+      if (nums.some((n) => !Number.isFinite(n))) {
+        out.textContent = 'Enter all 6 numbers.';
+        return;
+      }
+      const whites = nums.slice(0, 5);
+      if (new Set(whites).size !== 5) {
+        out.textContent = 'White balls must be 5 different numbers.';
+        return;
+      }
+      const maxWhite = game === 'POWERBALL' ? 69 : 70;
+      const maxSpecial = game === 'POWERBALL' ? 26 : 24;
+      if (whites.some((n) => n < 1 || n > maxWhite) || nums[5] < 1 || nums[5] > maxSpecial) {
+        out.textContent = game === 'POWERBALL'
+          ? 'Powerball white balls are 1 to 69, and the Powerball is 1 to 26.'
+          : 'Mega Millions white balls are 1 to 70, and the Mega Ball is 1 to 24.';
+        return;
+      }
+      let last = null;
+      try {
+        if (!window.__lmDrawFile) {
+          const res = await fetch('data/draws.json');
+          window.__lmDrawFile = await res.json();
+        }
+        const rows = (window.__lmDrawFile.games[game] && window.__lmDrawFile.games[game].draws) || [];
+        last = rows.slice().sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+      } catch (err) {
+        last = game === currentGame ? drawsArchive[0] : null;
+      }
+      if (!last) {
+        out.textContent = 'No draw loaded yet.';
+        return;
+      }
+      const hits = last.whites.filter((n) => whites.includes(n)).length;
+      const special = last.special === nums[5];
+      const specialClass = game === 'POWERBALL' ? 'ball ball-pb' : 'ball ball-mm';
+      out.innerHTML = '<p><strong>' + last.date + '</strong> — ' + hits + ' white ball' + (hits === 1 ? '' : 's') + ' matched' + (special ? ' + special' : '') + '. Stats only, not a prize claim.</p>' +
+        '<div class="balls">' + last.whites.map((n) => '<span class="ball">' + n + '</span>').join('') + '<span class="' + specialClass + '">' + last.special + '</span></div>';
     }
 
     let chartInstance = null;
@@ -1335,6 +1485,17 @@
             </tr>
           `;
         });
+        const cards = document.getElementById('history-cards');
+        if (cards) {
+          cards.innerHTML = slice.map((d) => {
+            const specialClass = currentGame === 'POWERBALL' ? 'history-ball ball-pb' : 'history-ball ball-mm';
+            const balls = d.whites.map((n) => '<span class="history-ball">' + n + '</span>').join('') + '<span class="' + specialClass + '">' + d.special + '</span>';
+            const chip = d.multiplier == null ? '' : '<span class="mult-chip">x' + d.multiplier + '</span>';
+            return '<article class="history-card"><header><span>' + d.date + '</span>' + chip + '</header><div class="balls">' + balls + '</div><p class="muted">' + (currentGame === 'POWERBALL' ? 'Red Powerball' : 'Gold Mega Ball') + '</p></article>';
+          }).join('');
+        }
+        const countEl = document.getElementById('history-draw-count');
+        if (countEl && drawsArchive.length) countEl.textContent = drawsArchive.length.toLocaleString('en-US');
 
         const lbl = document.getElementById('history-count-label');
         if (lbl) lbl.innerText = 'Showing ' + (start + 1) + ' to ' + Math.min(start + historyPageSize, filteredHistory.length) + ' of ' + filteredHistory.length + ' drawings';
@@ -1480,6 +1641,12 @@
       checkDismissedAlert();
       bindMobileControls();
       initHopperChamber();
+      bindHeatTools();
+      document.getElementById('checker-run')?.addEventListener('click', runChecker);
+      document.getElementById('checker-game')?.addEventListener('change', (event) => {
+        const special = document.getElementById('checker-6');
+        if (special) special.placeholder = event.target.value === 'POWERBALL' ? 'P' : 'M';
+      });
       const startDraws = () => {
         loadOfficialDraws().then(() => {
           generateTickets(5);
@@ -1519,6 +1686,7 @@
   <script src="assets/analytics.js"></script>
   <script src="assets/tip.js"></script>
   <script src="assets/ads.js"></script>
+  <script src="assets/consent-sheet.js"></script>
   <script type="module" src="assets/account.js"></script>
   <script type="module" src="assets/native-shell.js"></script>
   <nav class="app-tabs" aria-label="Lottery tools">
@@ -1526,6 +1694,7 @@
     <a href="#section-generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/></svg>Generate</a>
     <a href="#section-hopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>Drum</a>
     <a href="#section-heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Heatmap</a>
+    <a href="#section-checker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Checker</a>
     <a href="#section-history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>History</a>
   </nav>
 </body>

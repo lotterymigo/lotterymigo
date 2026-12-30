@@ -27,8 +27,8 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link href="/assets/fonts.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/design.css?v=app45" />
-  <link rel="stylesheet" href="/assets/a11y.css?v=app45" />
+  <link rel="stylesheet" href="/assets/design.css?v=app48" />
+  <link rel="stylesheet" href="/assets/a11y.css?v=app48" />
   <script defer src="/assets/a11y.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4173178569579798" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.lotterymigo.com/#organization","name":"LotteryMigo","url":"https://www.lotterymigo.com/","email":"info@lotterymigo.com","logo":{"@type":"ImageObject","url":"https://www.lotterymigo.com/icons/icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://www.lotterymigo.com/#person","name":"Nabin Pokhrel","jobTitle":"Systems administrator","description":"Nabin is a systems administrator with a background in cloud computing who built LotteryMigo to make official lottery draw data easy to explore.","url":"https://www.lotterymigo.com/about.html#author"},{"@type":"WebSite","@id":"https://www.lotterymigo.com/#website","url":"https://www.lotterymigo.com/","name":"LotteryMigo","description":"Powerball and Mega Millions statistics, results, and guides. Past draws do not predict future results.","publisher":{"@id":"https://www.lotterymigo.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.lotterymigo.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.lotterymigo.com/learn/index.html"},{"@type":"ListItem","position":3,"name":"A history of Powerball and Mega Millions","item":"https://www.lotterymigo.com/learn/history-of-powerball-and-mega-millions.html"}]},{"@type":"Article","headline":"A history of Powerball and Mega Millions","description":"How Lotto America became Powerball and The Big Game became Mega Millions, covering prices, matrices, add-ons, draw nights, and record jackpots.","datePublished":"2026-11-13","dateModified":"2026-11-13","image":"https://www.lotterymigo.com/icons/og-image.png","mainEntityOfPage":"https://www.lotterymigo.com/learn/history-of-powerball-and-mega-millions.html","author":{"@id":"https://www.lotterymigo.com/#person"},"publisher":{"@id":"https://www.lotterymigo.com/#organization"}}]}</script>
@@ -37,7 +37,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="compliance">
     <span class="pill">18+ / 21+</span>
-    <span>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <span>Entertainment only</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <details class="compliance-more">
+      <summary>More</summary>
+      <p>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></p>
+    </details>
   </div>
   <header class="site-header">
     <div class="wrap header-bar">
@@ -208,11 +213,13 @@
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/tip.js"></script>
   <script defer src="/assets/ads.js"></script>
+  <script defer src="/assets/consent-sheet.js"></script>
   <nav class="app-tabs" aria-label="Lottery tools">
     <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</a>
     <a href="/#section-generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/></svg>Generate</a>
     <a href="/#section-hopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>Drum</a>
     <a href="/#section-heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Heatmap</a>
+    <a href="/#section-checker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Checker</a>
     <a href="/#section-history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>History</a>
   </nav>
 </body>

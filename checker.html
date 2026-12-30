@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Type six lottery numbers and compare them with the latest loaded Powerball or Mega Millions draw. Stats only. This does not claim a prize or sell a ticket." />
+  <meta name="theme-color" content="#fbf8ff" />
+  <meta name="google-site-verification" content="mT-NZ9gT1zrEcQ4GcRFZ3N1Oo6bRwOL4S5UIhm1CUYk" />
+  <link rel="canonical" href="https://www.lotterymigo.com/checker.html" />
+  <title>Ticket Checker | LotteryMigo</title>
+  <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/assets/design.css?v=app48" />
+  <link rel="stylesheet" href="/assets/a11y.css?v=app48" />
+  <script defer src="/assets/a11y.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4173178569579798" crossorigin="anonymous"></script>
+</head>
+<body class="page page-narrow">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="compliance">
+    <span class="pill">18+ / 21+</span>
+    <span>Entertainment only</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <details class="compliance-more">
+      <summary>More</summary>
+      <p>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></p>
+    </details>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <div class="header-top">
+        <a class="brand" href="/">
+          <img src="/icons/logo.svg" width="36" height="36" alt="" />
+          <span class="brand-name">LotteryMigo</span>
+        </a>
+        <a class="tip-chip hidden" data-tip="header" hidden></a>
+      </div>
+      <nav class="nav" aria-label="Site pages">
+        <a href="/">Home</a>
+        <a href="/#section-generator">Generate</a>
+        <a href="/#section-hopper">Drum</a>
+        <a href="/#section-heatmap">Heatmap</a>
+        <a href="/checker.html" aria-current="page">Checker</a>
+        <a href="/#section-history">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap stack" tabindex="-1">
+    <div class="section-banner"><h1>Ticket Checker</h1><p>Type your numbers. Check the latest draw</p></div>
+    <section class="card stack">
+      <p>Type 5 white balls and the Powerball or Mega Ball. This compares them with the latest loaded draw. It is a stats check only. It does not claim a prize, and it does not sell a ticket. Past draws do not predict the next draw.</p>
+      <label for="checker-game">Game</label>
+      <select id="checker-game" class="field">
+        <option value="POWERBALL">Powerball</option>
+        <option value="MEGAMILLIONS">Mega Millions</option>
+      </select>
+      <div class="checker-inputs">
+        <input id="checker-1" inputmode="numeric" maxlength="2" placeholder="B1" aria-label="White ball 1" />
+        <input id="checker-2" inputmode="numeric" maxlength="2" placeholder="B2" aria-label="White ball 2" />
+        <input id="checker-3" inputmode="numeric" maxlength="2" placeholder="B3" aria-label="White ball 3" />
+        <input id="checker-4" inputmode="numeric" maxlength="2" placeholder="B4" aria-label="White ball 4" />
+        <input id="checker-5" inputmode="numeric" maxlength="2" placeholder="B5" aria-label="White ball 5" />
+        <input id="checker-6" inputmode="numeric" maxlength="2" placeholder="P" aria-label="Powerball or Mega Ball" />
+      </div>
+      <div class="checker-actions">
+        <button type="button" class="btn btn-primary" id="checker-run">Check last draw</button>
+      </div>
+      <div id="checker-result" class="panel" hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap stack">
+      <p>Entertainment only. Not gambling advice. No win is guaranteed. © 2026 LotteryMigo.com</p>
+    </div>
+  </footer>
+  <script defer src="/assets/site-config.js"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/tip.js"></script>
+  <script defer src="/assets/ads.js"></script>
+  <script defer src="/assets/consent-sheet.js"></script>
+  <script>
+    document.getElementById("checker-game").addEventListener("change", function (event) {
+      document.getElementById("checker-6").placeholder = event.target.value === "POWERBALL" ? "P" : "M";
+    });
+    document.getElementById("checker-run").addEventListener("click", async function () {
+      var game = document.getElementById("checker-game").value;
+      var nums = [1,2,3,4,5,6].map(function (i) { return parseInt(document.getElementById("checker-" + i).value, 10); });
+      var out = document.getElementById("checker-result");
+      out.hidden = false;
+      if (nums.some(function (n) { return !Number.isFinite(n); })) { out.textContent = "Enter all 6 numbers."; return; }
+      var whites = nums.slice(0, 5);
+      if (new Set(whites).size !== 5) { out.textContent = "White balls must be 5 different numbers."; return; }
+      var maxWhite = game === "POWERBALL" ? 69 : 70;
+      var maxSpecial = game === "POWERBALL" ? 26 : 24;
+      if (whites.some(function (n) { return n < 1 || n > maxWhite; }) || nums[5] < 1 || nums[5] > maxSpecial) {
+        out.textContent = game === "POWERBALL"
+          ? "Powerball white balls are 1 to 69, and the Powerball is 1 to 26."
+          : "Mega Millions white balls are 1 to 70, and the Mega Ball is 1 to 24.";
+        return;
+      }
+      var data = await fetch("/data/draws.json").then(function (r) { return r.json(); });
+      var rows = (data.games[game] && data.games[game].draws) || [];
+      var last = rows.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })[0];
+      if (!last) { out.textContent = "No draw loaded yet."; return; }
+      var hits = last.whites.filter(function (n) { return whites.indexOf(n) !== -1; }).length;
+      var special = last.special === nums[5];
+      var specialClass = game === "POWERBALL" ? "ball ball-pb" : "ball ball-mm";
+      out.innerHTML = "<p><strong>" + last.date + "</strong> — " + hits + " white balls matched" + (special ? " + special" : "") + ". Stats only, not a prize claim.</p><div class=\"balls\">" + last.whites.map(function (n) { return "<span class=\"ball\">" + n + "</span>"; }).join("") + "<span class=\"" + specialClass + "\">" + last.special + "</span></div>";
+    });
+  </script>
+  <nav class="app-tabs" aria-label="Lottery tools">
+    <a href="/">Home</a>
+    <a href="/#section-generator">Generate</a>
+    <a href="/#section-hopper">Drum</a>
+    <a href="/#section-heatmap">Heatmap</a>
+    <a href="/checker.html" aria-current="page">Checker</a>
+    <a href="/#section-history">History</a>
+  </nav>
+</body>
+</html>

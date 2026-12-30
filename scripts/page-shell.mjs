@@ -156,8 +156,8 @@ export function renderPage({
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link href="${FONT_HREF}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/design.css?v=app47" />
-  <link rel="stylesheet" href="/assets/a11y.css?v=app47" />
+  <link rel="stylesheet" href="/assets/design.css?v=app48" />
+  <link rel="stylesheet" href="/assets/a11y.css?v=app48" />
   <script defer src="/assets/a11y.js"></script>
   ${ADSENSE}
   ${jsonLdScript(crumbs, jsonLd)}
@@ -166,7 +166,12 @@ export function renderPage({
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="compliance">
     <span class="pill">18+ / 21+</span>
-    <span>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <span>Entertainment only</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <details class="compliance-more">
+      <summary>More</summary>
+      <p>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></p>
+    </details>
   </div>
   <header class="site-header">
     <div class="wrap header-bar">

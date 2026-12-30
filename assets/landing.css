@@ -471,8 +471,9 @@ body.lp-page .site-footer .nav a {
 }
 
 @media (max-width: 860px) {
-  body.home-dash .hero {
-    grid-template-columns: 1fr;
+  body.home-dash .hero,
+  body.home-dash .store-hero .hero {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "copy"
       "controls"
@@ -480,7 +481,10 @@ body.lp-page .site-footer .nav a {
       "drums";
     align-items: stretch;
     padding-top: 1rem;
+    width: 100%;
+    margin: 0;
   }
+  body.home-dash .store-hero .hero > * { min-width: 0; max-width: 100%; }
   body.home-dash .hero .float-stage.lp-device {
     grid-area: device;
   }

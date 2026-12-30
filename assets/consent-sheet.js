@@ -17,7 +17,7 @@
     root.setAttribute("data-compact", "1");
     if (root.classList.contains("ads-notice")) {
       var adsText = root.querySelector("p");
-      if (adsText) adsText.innerHTML = 'Ad cookies may be used. <a href="/privacy.html">Privacy</a>';
+      if (adsText) adsText.innerHTML = 'Google AdSense may use cookies. <a href="/privacy.html">Privacy</a> · <a href="https://adssettings.google.com/">Ad settings</a>';
     }
     if (root.classList.contains("analytics-choice")) {
       var title = root.querySelector("#analytics-choice-title");

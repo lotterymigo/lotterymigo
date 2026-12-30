@@ -29,10 +29,10 @@
 
 
   <link rel="stylesheet" href="/assets/fonts.css" />
-  <link rel="stylesheet" href="assets/design.css?v=app48" />
+  <link rel="stylesheet" href="assets/design.css?v=app49" />
   <link rel="stylesheet" href="assets/preview-dashboard.css" />
   <link rel="stylesheet" href="assets/landing.css" />
-  <link rel="stylesheet" href="assets/a11y.css?v=app48" />
+  <link rel="stylesheet" href="assets/a11y.css?v=app49" />
   <script defer src="assets/a11y.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script type="application/ld+json">
@@ -124,29 +124,59 @@
           <a class="btn btn-quiet" href="#section-about">How the counts work</a>
         </div>
       </div>
-      <div class="float-stage lp-device" id="float-stage">
-        <div class="float-head">
-          <p id="float-note">Decorative only. Not picks, prizes, or a prediction, and they do not change the counts.</p>
-          <button type="button" id="motion-toggle" aria-pressed="true" aria-describedby="float-note">Moving balls on</button>
+    </div>
+    </div>
+    </div>
+
+    <section id="section-hopper" class="card home-drum">
+      <div class="split">
+        <div class="stack">
+          <p class="badge">Practice draw. Not a real lottery machine.</p>
+          <div class="section-banner"><h2>Draw the balls</h2><p>Watch a simulated lottery draw</p></div>
+          <div class="seg" role="group" aria-label="Choose a lottery for the drum">
+            <button type="button" class="seg-btn is-on" data-drum-game="POWERBALL" aria-pressed="true">Powerball</button>
+            <button type="button" class="seg-btn" data-drum-game="MEGAMILLIONS" aria-pressed="false">Mega Millions</button>
+          </div>
+          <p>Balls sit in a round drum. Press <strong>Start Draw</strong> to tumble them and pull one ball every 5 seconds, or press <strong>Next Ball</strong> to pull one at a time. The picture is only for show. The numbers you drew are listed above the buttons.</p>
+          <p>Simulated draw for fun. Not a real drawing, not picks, not a prediction. <a href="drum.html">Full Drum page</a></p>
+          <div class="inset stack">
+            <div class="between">
+              <span>Numbers you drew</span>
+              <span id="drawn-count-label" class="tone-gold">0 of 6 balls</span>
+            </div>
+            <div id="hopper-balls-rack" class="balls" aria-live="polite" aria-atomic="true">
+              <span class="muted">Press Start Draw or Next Ball.</span>
+            </div>
+            <p id="auto-timer-status" class="timer hidden tone-gold">Next ball in: <strong id="auto-timer-countdown">5</strong>s</p>
+          </div>
+          <div class="actions actions-4">
+            <button type="button" id="btn-start-blower" class="btn btn-gold">Start Draw</button>
+            <button type="button" id="btn-stop-blower" class="btn btn-quiet">Stop</button>
+            <button type="button" id="btn-next-ball" class="btn btn-primary">Next Ball</button>
+            <button type="button" id="btn-reset-hopper" class="btn btn-quiet">Reset</button>
+          </div>
         </div>
-        <div class="float-bounds" id="float-bounds"></div>
-      </div>
-      <div class="lm-drums">
-        <p id="lm-drums-note" class="lm-drums-note">Decorative blowers only. Not a real draw, not picks, and not a prediction. <span class="lm-drums-state">Moving slowly.</span></p>
-        <div class="lm-drums-row">
-          <figure class="lm-drum lm-drum-pb" data-drum="powerball">
-            <canvas width="320" height="256" aria-hidden="true"></canvas>
-            <figcaption>Powerball <span>Red ball, white balls. Not a live drawing.</span></figcaption>
-          </figure>
-          <figure class="lm-drum lm-drum-mm" data-drum="megamillions">
-            <canvas width="320" height="256" aria-hidden="true"></canvas>
-            <figcaption>Mega Millions <span>Gold ball, white balls. Not a live drawing.</span></figcaption>
-          </figure>
+
+        <div class="machine">
+          <div class="chute" aria-hidden="true">
+            <span class="chute-slot"></span>
+            <span class="chute-ring"></span>
+          </div>
+          <div class="sphere">
+            <canvas id="hopper-canvas" width="360" height="360" aria-hidden="true"></canvas>
+            <span class="sphere-rim"></span>
+            <span class="sphere-shine"></span>
+          </div>
+          <div class="pedestal">
+            <span class="pedestal-neck" aria-hidden="true"></span>
+            <div class="pedestal-base">
+              <span class="led-wrap"><span id="turbine-led" class="led"></span> Fan</span>
+              <span class="vents" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    </div>
-    </div>
+    </section>
 
     <section class="lp-band lp-paper" aria-labelledby="lp-features-title">
       <div class="lp-inner">
@@ -415,52 +445,6 @@
       </div>
       <p id="delete-confirm" class="panel hidden">This removes your LotteryMigo sign-in and any saved picks. It does not buy or cancel a lottery ticket. <button type="button" id="btn-delete-confirm" class="btn btn-gold">Yes, delete my LotteryMigo data</button></p>
       <p id="account-note" class="lm-help"></p>
-    </section>
-
-    <!-- Draw drum -->
-    <section id="section-hopper" class="card">
-      <div class="split">
-        <div class="stack">
-          <p class="badge">Practice draw. Not a real lottery machine.</p>
-          <div class="section-banner"><h2>Draw the balls</h2><p>Watch a simulated lottery draw</p></div>
-          <p>Balls sit in a round drum. Press <strong>Start Draw</strong> to tumble them and pull one ball every 5 seconds, or press <strong>Next Ball</strong> to pull one at a time. The picture is only for show. The numbers you drew are listed above the buttons.</p>
-          <div class="inset stack">
-            <div class="between">
-              <span>Numbers you drew</span>
-              <span id="drawn-count-label" class="tone-gold">0 of 6 balls</span>
-            </div>
-            <div id="hopper-balls-rack" class="balls" aria-live="polite" aria-atomic="true">
-              <span class="muted">Press Start Draw or Next Ball.</span>
-            </div>
-            <p id="auto-timer-status" class="timer hidden tone-gold">Next ball in: <strong id="auto-timer-countdown">5</strong>s</p>
-          </div>
-          <div class="actions actions-4">
-            <button type="button" id="btn-start-blower" class="btn btn-gold">Start Draw</button>
-            <button type="button" id="btn-stop-blower" class="btn btn-quiet">Stop</button>
-            <button type="button" id="btn-next-ball" class="btn btn-primary">Next Ball</button>
-            <button type="button" id="btn-reset-hopper" class="btn btn-quiet">Reset</button>
-          </div>
-        </div>
-
-        <div class="machine">
-          <div class="chute" aria-hidden="true">
-            <span class="chute-slot"></span>
-            <span class="chute-ring"></span>
-          </div>
-          <div class="sphere">
-            <canvas id="hopper-canvas" width="360" height="360" aria-hidden="true"></canvas>
-            <span class="sphere-rim"></span>
-            <span class="sphere-shine"></span>
-          </div>
-          <div class="pedestal">
-            <span class="pedestal-neck" aria-hidden="true"></span>
-            <div class="pedestal-base">
-              <span class="led-wrap"><span id="turbine-led" class="led"></span> Fan</span>
-              <span class="vents" aria-hidden="true"><i></i><i></i><i></i></span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Draw alerts -->
@@ -879,283 +863,18 @@
       const checkerSpecial = document.getElementById('checker-6');
       if (checkerSpecial) checkerSpecial.placeholder = isPB ? 'P' : 'M';
 
+      window.lmCurrentGame = game;
+      document.querySelectorAll("[data-drum-game]").forEach((button) => {
+        const on = button.getAttribute("data-drum-game") === game;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       applyCurrentDraws();
-      resetHopper();
+      if (typeof window.lmResetHopper === "function") window.lmResetHopper();
       generateTickets(5);
       renderFavorites();
     }
     window.switchGame = switchGame;
-
-    // --- 1. REALISTIC STUDIO DRUM ENGINE (BIGGER BALLS, SMOOTH TUMBLING) ---
-    let hopperCanvas, ctx;
-    let hopperBalls = [];
-    let airParticles = [];
-    let blowerActive = false;
-    let countdownInterval = null;
-    let secondsLeft = 5;
-    let drawnHopperBalls = [];
-    let animFrameId = null;
-
-    function initHopperChamber() {
-      try {
-        hopperCanvas = document.getElementById('hopper-canvas');
-        if (!hopperCanvas) return;
-        ctx = hopperCanvas.getContext('2d');
-        hopperBalls = [];
-        airParticles = [];
-
-        const totalBalls = CONFIG[currentGame].maxWhite;
-        for (let i = 1; i <= totalBalls; i++) {
-          hopperBalls.push({
-            num: i,
-            x: 180 + (Math.random() * 120 - 60),
-            y: 260 + (Math.random() * 40 - 20),
-            vx: (Math.random() - 0.5) * 0.4,
-            vy: 0,
-            radius: 14.5 // Enlarged ball size
-          });
-        }
-
-        for (let p = 0; p < 25; p++) {
-          airParticles.push({
-            x: 180 + (Math.random() * 80 - 40),
-            y: 310 - Math.random() * 150,
-            vy: -(Math.random() * 2 + 1),
-            alpha: Math.random() * 0.5
-          });
-        }
-
-        if (!animFrameId) {
-          animateChamber();
-        }
-      } catch (err) {
-        console.error("Hopper init error:", err);
-      }
-    }
-
-    function animateChamber() {
-      const allowMotion = window.lmMotionAllowed !== false;
-      if (ctx) {
-        ctx.clearRect(0, 0, 360, 360);
-
-        // Glass sphere background
-        const bgGrad = ctx.createRadialGradient(180, 180, 30, 180, 180, 165);
-        bgGrad.addColorStop(0, '#0f172a');
-        bgGrad.addColorStop(0.7, '#090d16');
-        bgGrad.addColorStop(1, '#020617');
-        ctx.fillStyle = bgGrad;
-        ctx.beginPath();
-        ctx.arc(180, 180, 170, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Air streams
-        if (blowerActive && allowMotion) {
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
-          ctx.lineWidth = 1.5;
-          airParticles.forEach(p => {
-            p.y += p.vy * 2;
-            if (p.y < 40) p.y = 310;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + (Math.random() * 4 - 2), p.y - 12);
-            ctx.stroke();
-          });
-        }
-
-        // Render balls
-        hopperBalls.forEach(b => {
-          if (!allowMotion) {
-            // Leave each ball where it is. Draws still add numbers to the list.
-          } else if (blowerActive) {
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vy += 0.14; // Gravity
-
-            const dx = b.x - 180;
-            const dy = b.y - 180;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist + b.radius > 156) {
-              const nx = dx / dist;
-              const ny = dy / dist;
-              const dot = b.vx * nx + b.vy * ny;
-              b.vx = (b.vx - 2 * dot * nx) * 0.88;
-              b.vy = (b.vy - 2 * dot * ny) * 0.88 - (Math.random() * 2.8);
-              b.x = 180 + nx * (156 - b.radius);
-              b.y = 180 + ny * (156 - b.radius);
-            }
-          } else {
-            b.vy += 0.25;
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vx *= 0.94;
-
-            const dx = b.x - 180;
-            const dy = b.y - 180;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist + b.radius > 156) {
-              const nx = dx / dist;
-              const ny = dy / dist;
-              b.vx *= 0.8;
-              b.vy = 0;
-              b.x = 180 + nx * (156 - b.radius);
-              b.y = 180 + ny * (156 - b.radius);
-            }
-          }
-
-          // Shaded 3D Sphere Ball
-          const ballGrad = ctx.createRadialGradient(
-            b.x - b.radius * 0.35, 
-            b.y - b.radius * 0.35, 
-            b.radius * 0.08, 
-            b.x, 
-            b.y, 
-            b.radius
-          );
-          ballGrad.addColorStop(0, '#ffffff');
-          ballGrad.addColorStop(0.35, '#f1f5f9');
-          ballGrad.addColorStop(0.75, '#cbd5e1');
-          ballGrad.addColorStop(1, '#64748b');
-
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-          ctx.fillStyle = ballGrad;
-          ctx.fill();
-
-          ctx.strokeStyle = '#475569';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          // Ball text
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(b.num, b.x, b.y);
-        });
-
-        // Inner glass rim
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(180, 180, 165, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      if (!allowMotion) {
-        animFrameId = 0;
-        return;
-      }
-      animFrameId = requestAnimationFrame(animateChamber);
-    }
-
-    window.lmSyncMotion = function () {
-      if (window.lmMotionAllowed === false) {
-        if (animFrameId) {
-          cancelAnimationFrame(animFrameId);
-          animFrameId = 0;
-        }
-        if (ctx) animateChamber();
-        return;
-      }
-      if (!animFrameId && ctx) animateChamber();
-    };
-
-    function startAutoBlower() {
-      if (drawnHopperBalls.length >= 6) {
-        resetHopper();
-      }
-      blowerActive = true;
-      const led = document.getElementById('turbine-led');
-      if (led) led.className = 'led is-on';
-      const timerStatus = document.getElementById('auto-timer-status');
-      if (timerStatus) timerStatus.classList.remove('hidden');
-
-      const btn = document.getElementById('btn-start-blower');
-      if (btn) btn.innerText = 'Drawing...';
-
-      hopperBalls.forEach(b => {
-        b.vx = (Math.random() - 0.5) * 6;
-        b.vy = -Math.random() * 7;
-      });
-
-      clearInterval(countdownInterval);
-      secondsLeft = 5;
-      const countdownEl = document.getElementById('auto-timer-countdown');
-      if (countdownEl) countdownEl.innerText = secondsLeft;
-
-      countdownInterval = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-          drawNextHopperBall();
-          secondsLeft = 5;
-        }
-        if (countdownEl) countdownEl.innerText = secondsLeft;
-      }, 1000);
-    }
-
-    function stopAutoBlower() {
-      blowerActive = false;
-      clearInterval(countdownInterval);
-      const led = document.getElementById('turbine-led');
-      if (led) led.className = 'led';
-      const timerStatus = document.getElementById('auto-timer-status');
-      if (timerStatus) timerStatus.classList.add('hidden');
-      
-      const btn = document.getElementById('btn-start-blower');
-      if (btn && drawnHopperBalls.length < 6) btn.innerText = 'Start Draw';
-    }
-
-    function drawNextHopperBall() {
-      if (drawnHopperBalls.length >= 6) return;
-
-      let drawnNum;
-      const rack = document.getElementById('hopper-balls-rack');
-      if (drawnHopperBalls.length === 0 && rack) rack.innerHTML = '';
-
-      if (drawnHopperBalls.length < 5) {
-        do {
-          drawnNum = Math.floor(Math.random() * CONFIG[currentGame].maxWhite) + 1;
-        } while (drawnHopperBalls.includes(drawnNum));
-
-        drawnHopperBalls.push(drawnNum);
-        // Drawn numbers use the shared ball style. No extra bounce.
-        if (rack) {
-          rack.innerHTML += '<span class="ball ball-pop">' + drawnNum + '</span>';
-        }
-      } else {
-        drawnNum = Math.floor(Math.random() * CONFIG[currentGame].maxSpecial) + 1;
-        drawnHopperBalls.push(drawnNum);
-        const isPB = currentGame === 'POWERBALL';
-        const specialStyle = isPB ? 'ball ball-pb ball-pop' : 'ball ball-mm ball-pop';
-
-        if (rack) {
-          rack.innerHTML += '<span class="' + specialStyle + '">' + drawnNum + '</span>';
-        }
-        
-        stopAutoBlower();
-        const btn = document.getElementById('btn-start-blower');
-        if (btn) btn.innerText = 'All 6 drawn';
-      }
-
-      const countLabel = document.getElementById('drawn-count-label');
-      if (countLabel) countLabel.innerText = drawnHopperBalls.length + ' of 6 balls';
-    }
-
-    function resetHopper() {
-      stopAutoBlower();
-      drawnHopperBalls = [];
-      const countLabel = document.getElementById('drawn-count-label');
-      if (countLabel) countLabel.innerText = '0 of 6 balls';
-      const rack = document.getElementById('hopper-balls-rack');
-      if (rack) rack.innerHTML = '<span class="muted">Press Start Draw or Next Ball.</span>';
-      
-      const btn = document.getElementById('btn-start-blower');
-      if (btn) btn.innerText = 'Start Draw';
-      
-      initHopperChamber();
-    }
 
     // --- 2. TICKET GENERATOR ---
     function generateTickets(count = 5) {
@@ -1584,10 +1303,6 @@
     }
 
     function bindMobileControls() {
-      bindPress(document.getElementById('btn-start-blower'), startAutoBlower);
-      bindPress(document.getElementById('btn-stop-blower'), stopAutoBlower);
-      bindPress(document.getElementById('btn-next-ball'), drawNextHopperBall);
-      bindPress(document.getElementById('btn-reset-hopper'), resetHopper);
       bindPress(document.getElementById('btn-generate'), () => generateTickets(5));
       bindPress(document.getElementById('btn-export-csv'), exportHistoryCSV);
       const lines = document.getElementById('generated-lines-container');
@@ -1640,7 +1355,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       checkDismissedAlert();
       bindMobileControls();
-      initHopperChamber();
       bindHeatTools();
       document.getElementById('checker-run')?.addEventListener('click', runChecker);
       document.getElementById('checker-game')?.addEventListener('change', (event) => {
@@ -1682,7 +1396,7 @@
   </script>
   <script src="assets/site-config.js"></script>
   <script type="module" src="assets/preview-dashboard.js"></script>
-  <script type="module" src="assets/draw-drums.js"></script>
+  <script src="assets/blower-drum.js"></script>
   <script src="assets/analytics.js"></script>
   <script src="assets/tip.js"></script>
   <script src="assets/ads.js"></script>

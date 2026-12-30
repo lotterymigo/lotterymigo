@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Watch a simulated Powerball or Mega Millions blower drum. For fun only. Not a real drawing, not picks, and not a prediction." />
+  <meta name="theme-color" content="#fbf8ff" />
+  <meta name="google-site-verification" content="mT-NZ9gT1zrEcQ4GcRFZ3N1Oo6bRwOL4S5UIhm1CUYk" />
+  <link rel="canonical" href="https://www.lotterymigo.com/drum.html" />
+  <title>Blower Drum | LotteryMigo</title>
+  <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/assets/design.css?v=app49" />
+  <link rel="stylesheet" href="/assets/a11y.css?v=app49" />
+  <script defer src="/assets/a11y.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4173178569579798" crossorigin="anonymous"></script>
+</head>
+<body class="page page-narrow">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="compliance">
+    <span class="pill">18+ / 21+</span>
+    <span>Entertainment only</span>
+    <span><a href="tel:18004262537">1-800-GAMBLER</a></span>
+    <details class="compliance-more">
+      <summary>More</summary>
+      <p>Entertainment only. No real-money gambling. Problem gambling help: <a href="tel:18004262537">1-800-GAMBLER</a></p>
+    </details>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <div class="header-top">
+        <a class="brand" href="/">
+          <img src="/icons/logo.svg" width="36" height="36" alt="" />
+          <span class="brand-name">LotteryMigo</span>
+        </a>
+        <a class="tip-chip hidden" data-tip="header" hidden></a>
+      </div>
+      <nav class="nav" aria-label="Site pages">
+        <a href="/">Home</a>
+        <a href="/#section-generator">Generate</a>
+        <a href="/drum.html" aria-current="page">Drum</a>
+        <a href="/#section-heatmap">Heatmap</a>
+        <a href="/checker.html">Checker</a>
+        <a href="/#section-history">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap stack" tabindex="-1">
+    <section id="section-hopper" class="card">
+      <div class="split">
+        <div class="stack">
+          <p class="badge">Practice draw. Not a real lottery machine.</p>
+          <div class="section-banner"><h1>Draw the balls</h1><p>Watch a simulated lottery draw</p></div>
+          <div class="seg" role="group" aria-label="Choose a lottery for the drum">
+            <button type="button" class="seg-btn is-on" data-drum-game="POWERBALL" aria-pressed="true">Powerball</button>
+            <button type="button" class="seg-btn" data-drum-game="MEGAMILLIONS" aria-pressed="false">Mega Millions</button>
+          </div>
+          <p>Balls sit in a round drum. Press <strong>Start Draw</strong> to tumble them and pull one ball every 5 seconds, or press <strong>Next Ball</strong> to pull one at a time. The picture is only for show. The numbers you drew are listed above the buttons.</p>
+          <p>Simulated draw for fun. Not a real drawing, not picks, not a prediction.</p>
+          <div class="inset stack">
+            <div class="between">
+              <span>Numbers you drew</span>
+              <span id="drawn-count-label" class="tone-gold">0 of 6 balls</span>
+            </div>
+            <div id="hopper-balls-rack" class="balls" aria-live="polite" aria-atomic="true">
+              <span class="muted">Press Start Draw or Next Ball.</span>
+            </div>
+            <p id="auto-timer-status" class="timer hidden tone-gold">Next ball in: <strong id="auto-timer-countdown">5</strong>s</p>
+          </div>
+          <div class="actions actions-4">
+            <button type="button" id="btn-start-blower" class="btn btn-gold">Start Draw</button>
+            <button type="button" id="btn-stop-blower" class="btn btn-quiet">Stop</button>
+            <button type="button" id="btn-next-ball" class="btn btn-primary">Next Ball</button>
+            <button type="button" id="btn-reset-hopper" class="btn btn-quiet">Reset</button>
+          </div>
+        </div>
+        <div class="machine">
+          <div class="chute" aria-hidden="true">
+            <span class="chute-slot"></span>
+            <span class="chute-ring"></span>
+          </div>
+          <div class="sphere">
+            <canvas id="hopper-canvas" width="360" height="360" aria-hidden="true"></canvas>
+            <span class="sphere-rim"></span>
+            <span class="sphere-shine"></span>
+          </div>
+          <div class="pedestal">
+            <span class="pedestal-neck" aria-hidden="true"></span>
+            <div class="pedestal-base">
+              <span class="led-wrap"><span id="turbine-led" class="led"></span> Fan</span>
+              <span class="vents" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap stack">
+      <p>Entertainment only. Not gambling advice. No win is guaranteed. © 2026 LotteryMigo.com</p>
+    </div>
+  </footer>
+  <script defer src="/assets/site-config.js"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/tip.js"></script>
+  <script defer src="/assets/ads.js"></script>
+  <script defer src="/assets/consent-sheet.js"></script>
+  <script defer src="/assets/blower-drum.js"></script>
+  <nav class="app-tabs" aria-label="Lottery tools">
+    <a href="/">Home</a>
+    <a href="/#section-generator">Generate</a>
+    <a href="/drum.html" aria-current="page">Drum</a>
+    <a href="/#section-heatmap">Heatmap</a>
+    <a href="/checker.html">Checker</a>
+    <a href="/#section-history">History</a>
+  </nav>
+</body>
+</html>

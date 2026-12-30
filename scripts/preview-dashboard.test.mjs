@@ -74,7 +74,8 @@ assert((home.match(/ca-pub-4173178569579798/g) || []).length === 1, "homepage ha
 assert((home.match(/assets\/analytics\.js/g) || []).length === 1, "homepage loads analytics.js once");
 assert(home.includes('id="section-stats"') && home.includes('id="section-account"') && home.includes('id="btn-export-csv"'), "homepage keeps stats, account, and CSV hooks");
 assert(home.includes('id="key-facts"') && home.includes('id="home-dataset"'), "homepage keeps key facts and dataset schema");
-assert(home.includes("float-bounds") && home.includes("Moving balls"), "homepage includes the decorative balls");
+assert(home.includes('id="section-hopper"') && home.includes("btn-start-blower"), "homepage includes the working blower drum");
+assert(!home.includes("Decorative blowers only") && !home.includes("Decorative only. Not picks"), "homepage no longer shows the decorative drum cards");
 assert(!home.includes("Design preview"), "homepage does not use the preview label");
 
 console.log(results.join("\n"));

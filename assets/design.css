@@ -1101,8 +1101,33 @@ body.page > dialog { order: 4; }
 #hopper-balls-rack .ball {
   --ball: 34px;
 }
+#section-hopper #hopper-balls-rack .ball { color: #1b1b21; }
+#section-hopper #hopper-balls-rack .ball-pb,
+#section-hopper #hopper-balls-rack .ball-mm { color: #ffffff; }
 
 /* --- Draw drum: dark navy like the app Drum screen --- */
+.home-drum {
+  width: min(1120px, calc(100% - 24px));
+  margin: 16px auto;
+}
+#section-hopper .seg { margin: 4px 0; }
+#section-hopper .drum-page-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #f5b000;
+  background: transparent;
+  color: #f5b000;
+  font-weight: 700;
+  text-decoration: none;
+}
+#section-hopper .actions .btn,
+#section-hopper #btn-start-blower {
+  white-space: nowrap;
+}
 #section-hopper.card,
 #section-hopper {
   background: linear-gradient(to bottom, #0b1026, #1b0f35, #070a18);

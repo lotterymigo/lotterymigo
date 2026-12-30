@@ -343,6 +343,7 @@ const FLOATERS = [
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const bounds = document.getElementById("float-bounds");
 const motionButton = document.getElementById("motion-toggle");
+const floatStageReady = !!(bounds && motionButton);
 function readStorage(key) {
   try { return localStorage.getItem(key); } catch (err) { return null; }
 }
@@ -364,7 +365,7 @@ let rafId = 0;
 let lastTick = 0;
 let boxW = 0;
 let boxH = 0;
-const floaters = FLOATERS.map((spec, index) => {
+const floaters = !floatStageReady ? [] : FLOATERS.map((spec, index) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "float-ball kind-" + spec.kind;
@@ -388,11 +389,13 @@ function motionAllowed() {
 function paintMotionButton() {
   document.documentElement.classList.toggle("preview-motion-off", !motionWanted);
   document.documentElement.classList.toggle("preview-reduced", motionQuery.matches);
+  if (!motionButton) return;
   motionButton.setAttribute("aria-pressed", motionWanted ? "true" : "false");
   motionButton.textContent = motionWanted ? "Moving balls on" : "Moving balls off";
 }
 
 function placeHomes() {
+  if (!bounds) return;
   boxW = bounds.clientWidth;
   boxH = bounds.clientHeight;
   const width = boxW;
@@ -498,7 +501,7 @@ function refreshMotion() {
 
 window.lmSyncMotion = refreshMotion;
 
-motionButton.addEventListener("click", () => {
+if (motionButton) motionButton.addEventListener("click", () => {
   const site = readStorage(SITE_MOTION_KEY);
   if (!homepage && site === "off") return;
   const next = !decorationWanted();
@@ -530,7 +533,7 @@ document.addEventListener("visibilitychange", () => {
   pageVisible = document.visibilityState !== "hidden";
   refreshMotion();
 });
-if ("IntersectionObserver" in window) {
+if (floatStageReady && "IntersectionObserver" in window) {
   const watcher = new IntersectionObserver((entries) => {
     stageVisible = entries[0].isIntersecting;
     refreshMotion();

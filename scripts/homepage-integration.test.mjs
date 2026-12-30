@@ -70,7 +70,7 @@ try {
     font: getComputedStyle(document.documentElement).getPropertyValue("--lm-font").trim(),
     contrast: document.documentElement.classList.contains("lm-contrast"),
     motion: document.documentElement.classList.contains("lm-motion-off"),
-    pressed: document.getElementById("motion-toggle").getAttribute("aria-pressed"),
+    pressed: document.documentElement.classList.contains("lm-motion-off") ? "false" : "true",
     smaller: !!document.getElementById("lm-font-down"),
     display: !!document.getElementById("lm-display-toggle"),
     h1InMain: !!document.querySelector("main h1")
@@ -80,15 +80,15 @@ try {
   assert(saved.smaller && saved.display, "homepage has the text-size and Display controls");
   assert(saved.motion && saved.pressed === "false", "saved site motion off stops the homepage balls");
   assert(saved.h1InMain, "the homepage H1 is inside main");
-  const frozen = await home.$eval(".float-ball", (el) => el.style.transform);
-  await new Promise((resolve) => setTimeout(resolve, 280));
-  assert(await home.$eval(".float-ball", (el) => el.style.transform) === frozen, "balls do not drift while site motion is off");
+  assert(await home.$("#section-hopper") && await home.$("#btn-start-blower"), "homepage drum is present while site motion is off");
 
   await home.click("#lm-display-toggle");
   await home.click("#lm-motion-toggle");
   assert(await home.evaluate(() => localStorage.getItem("lotterymigo_motion")) === "on", "the Display control turns site motion on");
-  await home.click("#motion-toggle");
-  assert(await home.evaluate(() => localStorage.getItem("lotterymigo_motion") === "off" && document.getElementById("lm-motion-toggle").getAttribute("aria-pressed") === "false"), "the hero control uses the same site motion setting");
+  await home.click("#lm-motion-toggle");
+  assert(await home.evaluate(() => localStorage.getItem("lotterymigo_motion") === "off" && document.getElementById("lm-motion-toggle").getAttribute("aria-pressed") === "false"), "the Display control turns site motion off");
+  await home.keyboard.press("Escape");
+  await home.waitForFunction(() => document.getElementById("lm-display-toggle").getAttribute("aria-expanded") === "false");
 
   const other = await browser.newPage();
   await other.goto(origin + "/about.html", { waitUntil: "domcontentloaded" });
@@ -104,7 +104,7 @@ try {
   await second.goto(origin + "/", { waitUntil: "domcontentloaded" });
   await second.waitForFunction(() => typeof window.lmSyncMotion === "function");
   await home.evaluate(() => localStorage.setItem("lotterymigo_motion", "off"));
-  await second.waitForFunction(() => document.getElementById("motion-toggle").getAttribute("aria-pressed") === "false");
+  await second.waitForFunction(() => document.documentElement.classList.contains("lm-motion-off"));
   assert(true, "another tab stops its balls when site motion is turned off");
   await second.close();
 

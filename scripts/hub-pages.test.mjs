@@ -53,7 +53,8 @@ assert(!sitemap.includes('/powerball/powerball/'), 'templated Powerball red-ball
 assert(!sitemap.includes('/megamillions/number/'), 'templated Mega Millions white-ball pages stay out of the sitemap');
 assert(!sitemap.includes('/megamillions/megaball/'), 'templated Mega Ball pages stay out of the sitemap');
 assert(sitemap.includes('/checker.html'), 'the ticket checker page is in the sitemap');
-assert((sitemap.match(/<loc>/g) || []).length === 27, 'sitemap lists the hubs, guides, trust pages, and checker, not each ball');
+assert(sitemap.includes('/drum.html'), 'the drum page is in the sitemap');
+assert((sitemap.match(/<loc>/g) || []).length === 28, 'sitemap lists the hubs, guides, trust pages, checker, and drum, not each ball');
 
 const appPage = await readFile(path.join(root, 'app.html'), 'utf8');
 assert((appPage.match(/<h1[\s>]/g) || []).length === 1, 'app landing page has one h1');
